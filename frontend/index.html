@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#244b35">
+    <meta name="description"
+        content="Farmiq brings practical crop guidance, organic farming tools, and farm planning together for a healthier harvest.">
+    <title>Farmiq | Rooted in Tradition, Growing with Knowledge</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        farm: {
+                            forest: '#244b35',
+                            deep: '#173625',
+                            leaf: '#47784f',
+                            cream: '#fbf7ed',
+                            wheat: '#e8c77a',
+                            clay: '#a85f3b',
+                            soil: '#72513b'
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 12px 35px rgba(36, 75, 53, 0.09)'
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+
+<body class="bg-farm-cream text-stone-800 antialiased">
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 border-b border-stone-200/80 bg-farm-cream/95 backdrop-blur">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"
+            aria-label="Main navigation">
+            <a href="index.html" class="flex items-center gap-2.5" aria-label="Farmiq home">
+                <span
+                    class="flex h-11 w-11 items-center justify-center rounded-2xl bg-farm-forest text-farm-wheat shadow-sm">
+                    <i data-lucide="sprout" class="h-6 w-6"></i>
+                </span>
+                <span>
+                    <span class="block text-2xl font-black tracking-tight text-farm-forest">Farmiq<span
+                            class="text-farm-clay">.</span></span>
+                    <span class="hidden text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500 sm:block">Rooted
+                        in nature</span>
+                </span>
+            </a>
+
+            <button id="mobile-menu-button" type="button"
+                class="rounded-xl border border-stone-300 bg-white p-2.5 text-farm-forest md:hidden"
+                aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                <i data-lucide="menu" class="h-5 w-5"></i>
+            </button>
+
+            <div class="hidden items-center gap-8 md:flex">
+                <a href="#features"
+                    class="text-sm font-semibold text-stone-600 transition hover:text-farm-forest">Farming Tools</a>
+                <a href="#how-it-helps"
+                    class="text-sm font-semibold text-stone-600 transition hover:text-farm-forest">How It Helps</a>
+                <a href="#about" class="text-sm font-semibold text-stone-600 transition hover:text-farm-forest">Our
+                    Purpose</a>
+                <a href="#contact"
+                    class="text-sm font-semibold text-stone-600 transition hover:text-farm-forest">Contact</a>
+            </div>
+
+            <div class="hidden items-center gap-3 md:flex">
+                <a href="login.html"
+                    class="rounded-xl px-4 py-2.5 text-sm font-bold text-farm-forest transition hover:bg-white">Log
+                    in</a>
+                <a href="register.html"
+                    class="inline-flex items-center gap-2 rounded-xl bg-farm-forest px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-farm-deep">
+                    Join Farmiq
+                </a>
+            </div>
+        </nav>
+
+        <div id="mobile-menu" class="hidden border-t border-stone-200 bg-farm-cream px-4 py-4 md:hidden">
+            <div class="flex flex-col gap-1">
+                <a href="#features" class="rounded-lg px-3 py-3 font-semibold hover:bg-white">Farming Tools</a>
+                <a href="#how-it-helps" class="rounded-lg px-3 py-3 font-semibold hover:bg-white">How It Helps</a>
+                <a href="#about" class="rounded-lg px-3 py-3 font-semibold hover:bg-white">Our Purpose</a>
+                <a href="#contact" class="rounded-lg px-3 py-3 font-semibold hover:bg-white">Contact</a>
+                <div class="mt-2 grid grid-cols-2 gap-3">
+                    <a href="login.html"
+                        class="rounded-xl border border-stone-300 bg-white px-4 py-3 text-center font-bold text-farm-forest">Log
+                        in</a>
+                    <a href="register.html"
+                        class="rounded-xl bg-farm-forest px-4 py-3 text-center font-bold text-white">Join Farmiq</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="relative overflow-hidden">
+            <div class="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-farm-wheat/20 blur-3xl" aria-hidden="true">
+            </div>
+            <div class="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-green-200/30 blur-3xl"
+                aria-hidden="true"></div>
+
+            <div
+                class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:px-8 lg:py-24">
+                <div>
+                    <div
+                        class="mb-6 inline-flex items-center gap-2 rounded-full border border-farm-wheat/70 bg-white/80 px-4 py-2 text-sm font-bold text-farm-forest shadow-sm">
+                        <i data-lucide="sun" class="h-4 w-4 text-farm-clay"></i>
+                        Traditional wisdom. Smarter farming.
+                    </div>
+
+                    <h1
+                        class="max-w-2xl text-4xl font-black leading-[1.1] tracking-tight text-farm-deep sm:text-5xl lg:text-6xl">
+                        Good soil.<br>
+                        Strong roots.<br>
+                        <span class="text-farm-leaf">Better harvests.</span>
+                    </h1>
+
+                    <p class="mt-6 max-w-xl text-base leading-8 text-stone-600 sm:text-lg">
+                        Your everyday farming companion for healthier crops, practical organic guidance, and better farm
+                        planning—bringing trusted farming practices together with useful technology.
+                    </p>
+
+                    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                        <a href="register.html"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-farm-forest px-6 py-4 font-bold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-farm-deep">
+                            Start Your Farm Journey
+                        </a>
+                        <a href="#features"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white/80 px-6 py-4 font-bold text-farm-forest transition hover:border-farm-leaf hover:bg-white">
+                            Explore Farm Tools
+                        </a>
+                    </div>
+
+                    <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-stone-600">
+                        <span class="inline-flex items-center gap-2"><i data-lucide="check-circle-2"
+                                class="h-4 w-4 text-farm-leaf"></i> Practical guidance</span>
+                        <span class="inline-flex items-center gap-2"><i data-lucide="check-circle-2"
+                                class="h-4 w-4 text-farm-leaf"></i> Organic-first approach</span>
+                        <span class="inline-flex items-center gap-2"><i data-lucide="check-circle-2"
+                                class="h-4 w-4 text-farm-leaf"></i> Easy-to-use tools</span>
+                    </div>
+                </div>
+
+                <div class="relative mx-auto w-full max-w-xl">
+                    <div
+                        class="absolute -left-4 -top-4 z-10 hidden rounded-2xl border border-farm-wheat/70 bg-white p-4 shadow-soft sm:block">
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-farm-soil"><i
+                                    data-lucide="wheat" class="h-5 w-5"></i></span>
+                            <span><span class="block text-sm font-extrabold text-farm-deep">Care for every
+                                    crop</span><span class="text-xs text-stone-500">From seed to harvest</span></span>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden rounded-[2rem] border-[6px] border-white shadow-soft">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
+                            alt="Wide green fields ready for cultivation"
+                            class="h-[330px] w-full object-cover sm:h-[440px]" fetchpriority="high">
+                    </div>
+                    <div
+                        class="absolute -bottom-5 right-4 max-w-xs rounded-2xl border border-stone-100 bg-white p-4 shadow-soft sm:right-0 sm:p-5">
+                        <div class="flex items-start gap-3">
+                            <span
+                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-100 text-farm-forest"><i
+                                    data-lucide="hand-heart" class="h-5 w-5"></i></span>
+                            <div>
+                                <p class="font-extrabold text-farm-deep">Farming with care</p>
+                                <p class="mt-1 text-sm leading-5 text-stone-500">Respect the land. Learn each season.
+                                    Grow sustainably.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values strip -->
+        <section class="border-y border-stone-200 bg-white">
+            <div class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-7 sm:grid-cols-3 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-green-100 text-farm-forest"><i
+                            data-lucide="sprout" class="h-5 w-5"></i></span>
+                    <div>
+                        <p class="font-extrabold text-farm-deep">Healthy crops</p>
+                        <p class="text-sm text-stone-500">Spot issues and learn next steps</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-farm-soil"><i
+                            data-lucide="recycle" class="h-5 w-5"></i></span>
+                    <div>
+                        <p class="font-extrabold text-farm-deep">Use resources wisely</p>
+                        <p class="text-sm text-stone-500">Make better use of farm materials</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-100 text-farm-clay"><i
+                            data-lucide="calendar-check" class="h-5 w-5"></i></span>
+                    <div>
+                        <p class="font-extrabold text-farm-deep">Plan with confidence</p>
+                        <p class="text-sm text-stone-500">Keep important farm work organized</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="py-20 sm:py-24">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="mx-auto mb-12 max-w-2xl text-center">
+                    <span
+                        class="inline-flex items-center gap-2 rounded-full bg-green-100 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-farm-forest"> Your farming toolkit</span>
+                    <h2 class="mt-5 text-3xl font-black tracking-tight text-farm-deep sm:text-4xl">Helpful tools for
+                        everyday farming</h2>
+                    <p class="mt-4 leading-7 text-stone-600">From preparing the soil to storing harvest records, find
+                        useful tools for the work that matters on your farm.</p>
+                </div>
+
+                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    <a href="plant-doctor.html"
+                        class="group rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-green-300 hover:shadow-soft"><span
+                            class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-green-100 text-farm-forest"><i
+                                data-lucide="scan-search" class="h-6 w-6"></i></span>
+                        <h3 class="text-lg font-extrabold text-farm-deep">AI Plant Doctor</h3>
+                        <p class="mt-2 text-sm leading-6 text-stone-600">Upload a plant photo to explore possible
+                            diseases, nutrient issues, and practical next steps.</p>
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-farm-leaf">Explore tool
+                            <i data-lucide="arrow-up-right"
+                                class="h-4 w-4 transition group-hover:translate-x-0.5"></i></span>
+                    </a>
+
+                    <a href="pest-identifier.html"
+                        class="group rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-orange-300 hover:shadow-soft"><span
+                            class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-farm-clay"><i
+                                data-lucide="bug" class="h-6 w-6"></i></span>
+                        <h3 class="text-lg font-extrabold text-farm-deep">Pest Identifier</h3>
+                        <p class="mt-2 text-sm leading-6 text-stone-600">Learn about possible crop pests and responsible
+                            ways to manage them.</p>
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-farm-leaf">Explore tool
+                            <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+                    </a>
+
+                    <a href="organic-treatment.html"
+                        class="group rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-lime-300 hover:shadow-soft"><span
+                            class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-lime-100 text-lime-800"><i
+                                data-lucide="leaf" class="h-6 w-6"></i></span>
+                        <h3 class="text-lg font-extrabold text-farm-deep">Organic Treatment</h3>
+                        <p class="mt-2 text-sm leading-6 text-stone-600">Explore crop-specific organic approaches and
+                            use treatments carefully.</p>
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-farm-leaf">Explore tool
+                            <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+                    </a>
+
+                    <a href="crop-planner.html"
+                        class="group rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-amber-300 hover:shadow-soft"><span
+                            class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-farm-soil"><i
+                                data-lucide="calendar-days" class="h-6 w-6"></i></span>
+                        <h3 class="text-lg font-extrabold text-farm-deep">Crop Planner</h3>
+                        <p class="mt-2 text-sm leading-6 text-stone-600">Organize sowing, transplanting, and harvesting
+                            around your local growing season.</p>
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-farm-leaf">Explore tool
+                            <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+                    </a>
+
+                    <a href="compost-calculator.html"
+                        class="group rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-orange-300 hover:shadow-soft"><span
+                            class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-farm-clay"><i
+                                data-lucide="recycle" class="h-6 w-6"></i></span>
+                        <h3 class="text-lg font-extrabold text-farm-deep">Compost Calculator</h3>
+                        <p class="mt-2 text-sm leading-6 text-stone-600">Estimate compost needs and explore ways to
+                            reuse suitable farm and kitchen waste.</p>
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-farm-leaf">Explore tool
+                            <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+                    </a>
+
+                    <a href="soil-health.html"
+                        class="group rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-stone-400 hover:shadow-soft"><span
+                            class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-stone-100 text-farm-soil"><i
+                                data-lucide="layers" class="h-6 w-6"></i></span>
+                        <h3 class="text-lg font-extrabold text-farm-deep">Soil Health</h3>
+                        <p class="mt-2 text-sm leading-6 text-stone-600">Record soil observations and learn about
+                            organic matter and soil improvement.</p>
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-farm-leaf">Explore tool
+                            <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+                    </a>
+
+                    <a href="watering-assistant.html"
+                        class="group rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-sky-300 hover:shadow-soft"><span
+                            class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-sky-100 text-sky-800"><i
+                                data-lucide="droplets" class="h-6 w-6"></i></span>
+                        <h3 class="text-lg font-extrabold text-farm-deep">Watering Assistant</h3>
+                        <p class="mt-2 text-sm leading-6 text-stone-600">Estimate watering needs using crop type, soil
+                            conditions, and weather information.</p>
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-farm-leaf">Explore tool
+                            <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+                    </a>
+
+                    <a href="farm-tasks.html"
+                        class="group rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-violet-300 hover:shadow-soft"><span
+                            class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-violet-100 text-violet-800"><i
+                                data-lucide="clipboard-check" class="h-6 w-6"></i></span>
+                        <h3 class="text-lg font-extrabold text-farm-deep">Farm Task Manager</h3>
+                        <p class="mt-2 text-sm leading-6 text-stone-600">Keep daily work, seasonal jobs, and important
+                            reminders organized.</p>
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-farm-leaf">Explore tool
+                            <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+                    </a>
+
+                    <a href="weather-assistant.html"
+                        class="group rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-soft"><span
+                            class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-100 text-cyan-800"><i
+                                data-lucide="cloud-sun" class="h-6 w-6"></i></span>
+                        <h3 class="text-lg font-extrabold text-farm-deep">Weather Assistant</h3>
+                        <p class="mt-2 text-sm leading-6 text-stone-600">Use local weather information to help plan
+                            irrigation and outdoor farm work.</p>
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-farm-leaf">Explore tool
+                            <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+                    </a>
+
+                    <a href="farm-calculator.html"
+                        class="group rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-soft"><span
+                            class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-800"><i
+                                data-lucide="calculator" class="h-6 w-6"></i></span>
+                        <h3 class="text-lg font-extrabold text-farm-deep">Farm Calculator</h3>
+                        <p class="mt-2 text-sm leading-6 text-stone-600">Calculate plot area, seed quantities, and
+                            estimated input requirements.</p>
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-farm-leaf">Explore tool
+                            <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+                    </a>
+
+                    <a href="harvest-manager.html"
+                        class="group rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-yellow-300 hover:shadow-soft"><span
+                            class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-yellow-100 text-yellow-800"><i
+                                data-lucide="wheat" class="h-6 w-6"></i></span>
+                        <h3 class="text-lg font-extrabold text-farm-deep">Harvest Manager</h3>
+                        <p class="mt-2 text-sm leading-6 text-stone-600">Record harvest dates, quantities, expenses, and
+                            estimated returns.</p>
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-farm-leaf">Explore tool
+                            <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it helps -->
+        <section id="how-it-helps" class="border-y border-stone-200 bg-white py-20 sm:py-24">
+            <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+                <div class="overflow-hidden rounded-[2rem] bg-green-100">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cdefs%3E%3ClinearGradient id='sky' x2='0' y2='1'%3E%3Cstop stop-color='%23b9dfec'/%3E%3Cstop offset='1' stop-color='%23edf2d1'/%3E%3C/linearGradient%3E%3ClinearGradient id='field' x2='0' y2='1'%3E%3Cstop stop-color='%2383a94a'/%3E%3Cstop offset='1' stop-color='%233b6639'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23sky)'/%3E%3Ccircle cx='930' cy='155' r='68' fill='%23f8d77b'/%3E%3Cpath d='M0 400 180 260 330 390 520 230 760 410 930 285 1200 405V520H0Z' fill='%2393b68b'/%3E%3Cpath d='M0 470Q230 400 440 465T850 450T1200 430V800H0Z' fill='url(%23field)'/%3E%3Cpath d='M0 800Q180 550 400 480M180 800Q340 570 500 470M420 800Q510 580 610 465M700 800Q700 590 740 455M980 800Q880 590 850 450M1200 760Q1030 560 960 445' fill='none' stroke='%23d2bd75' stroke-width='13' opacity='.8'/%3E%3Cpath d='M0 660Q330 580 610 630T1200 585' fill='none' stroke='%23a6bf69' stroke-width='18'/%3E%3Cg transform='translate(615 315)'%3E%3Cpath d='M-42 118Q0 90 42 118L58 250H-58Z' fill='%23b85c35'/%3E%3Cpath d='M-32 250H-4L-18 370H-52ZM8 250H38L60 370H25Z' fill='%233d4030'/%3E%3Cpath d='M-44 125-88 225M42 125 82 190' fill='none' stroke='%23d6a77b' stroke-width='20' stroke-linecap='round'/%3E%3Ccircle cy='72' r='34' fill='%23bd8059'/%3E%3Cpath d='M-49 66Q0 8 50 66L42 77H-44Z' fill='%23d5a84e'/%3E%3Cpath d='M-52 72Q0 58 54 72' fill='none' stroke='%23a67b36' stroke-width='9'/%3E%3C/g%3E%3Cpath d='M95 730q20-68 40 0m55 20q18-90 38 0m720-5q17-82 35 0m100 15q18-65 35 0' fill='none' stroke='%23d6d99a' stroke-width='8'/%3E%3C/svg%3E"
+                        alt="A farmer in a wide-brimmed hat works among rows of crops in a green cultivated field, with rolling hills, distant mountains, and a sunny sky in the background. The scene feels calm and hardworking."
+                        class="h-72 w-full object-cover sm:h-[420px]" loading="lazy">
+                </div>
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-farm-clay">Made for real farm
+                        work</span>
+                    <h2 class="mt-4 text-3xl font-black leading-tight tracking-tight text-farm-deep sm:text-4xl">
+                        Technology should support the farmer—not complicate farming.</h2>
+                    <p class="mt-5 leading-7 text-stone-600">Farmiq is designed to bring useful information into one
+                        simple place. Keep your farm work organized, explore possible crop problems, and make decisions
+                        with better information.</p>
+                    <div class="mt-7 space-y-4">
+                        <div class="flex gap-3">
+                            <span
+                                class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-green-100 text-farm-forest"><i
+                                    data-lucide="check" class="h-4 w-4"></i></span>
+                            <p class="text-sm leading-6 text-stone-600"><strong class="text-farm-deep">Simple to
+                                    use:</strong> clear tools and practical explanations for everyday decisions.</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <span
+                                class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-green-100 text-farm-forest"><i
+                                    data-lucide="check" class="h-4 w-4"></i></span>
+                            <p class="text-sm leading-6 text-stone-600"><strong
+                                    class="text-farm-deep">Nature-conscious:</strong> explore soil care, composting, and
+                                responsible organic practices.</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <span
+                                class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-green-100 text-farm-forest"><i
+                                    data-lucide="check" class="h-4 w-4"></i></span>
+                            <p class="text-sm leading-6 text-stone-600"><strong
+                                    class="text-farm-deep">Farmer-focused:</strong> keep crops, tasks, and harvest
+                                information together.</p>
+                        </div>
+                    </div>
+                    <a href="register.html"
+                        class="mt-8 inline-flex items-center gap-2 rounded-xl bg-farm-forest px-6 py-3.5 font-bold text-white transition hover:bg-farm-deep">Get
+                        started</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / purpose -->
+        <section id="about" class="relative overflow-hidden bg-farm-forest py-20 text-white sm:py-24">
+            <div class="absolute -right-16 -top-16 h-64 w-64 rounded-full border-[35px] border-white/5"
+                aria-hidden="true"></div>
+            <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+                <span
+                    class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-farm-wheat"><i
+                        data-lucide="heart-handshake" class="h-4 w-4"></i> Our purpose</span>
+                <h2 class="mt-6 text-3xl font-black tracking-tight sm:text-4xl">Respect the land. Support the farmer.
+                    Grow for tomorrow.</h2>
+                <p class="mx-auto mt-5 max-w-3xl text-base leading-8 text-green-50/90">Farming knowledge grows across
+                    generations. Farmiq aims to complement that experience with accessible digital tools, helping
+                    farmers explore information, plan their work, and care for the land they depend on.</p>
+                <a href="register.html"
+                    class="mt-8 inline-flex items-center gap-2 rounded-xl bg-farm-wheat px-6 py-3.5 font-extrabold text-farm-deep transition hover:bg-amber-200">Join
+                    the Farmiq community</a>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="py-14 sm:py-16">
+            <div
+                class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:p-10">
+                <div>
+                    <p class="text-sm font-extrabold uppercase tracking-[0.15em] text-farm-clay">Let's grow together</p>
+                    <h2 class="mt-2 text-2xl font-black text-farm-deep sm:text-3xl">Have a question about Farmiq?</h2>
+                    <p class="mt-2 max-w-xl leading-7 text-stone-600">We want farming information to feel useful, clear,
+                        and accessible.</p>
+                </div>
+                <a href="mailto:hello@farmiq.example"
+                    class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-stone-300 px-5 py-3 font-bold text-farm-forest transition hover:border-farm-leaf hover:bg-farm-cream"><i
+                        data-lucide="mail" class="h-5 w-5"></i> Contact us</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-farm-deep text-stone-300">
+        <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+            <div>
+                <a href="index.html" spellcheck="false"
+                    class="inline-flex items-center gap-2 text-2xl font-black text-white"><i data-lucide="sprout"
+                        class="h-7 w-7 text-farm-wheat"></i>Farmiq<span class="text-farm-clay">.</span></a>
+                <p class="mt-4 max-w-xs text-sm leading-6 text-stone-400">Practical digital tools for healthier crops,
+                    thoughtful farming, and a greener tomorrow.</p>
+            </div>
+            <div>
+                <h3 class="font-extrabold text-white">Explore</h3>
+                <ul class="mt-4 space-y-3 text-sm">
+                    <li><a href="#features" class="transition hover:text-farm-wheat">Farming Tools</a></li>
+                    <li><a href="#how-it-helps" class="transition hover:text-farm-wheat">How It Helps</a></li>
+                    <li><a href="#about" class="transition hover:text-farm-wheat">Our Purpose</a></li>
+                    <li><a href="#contact" class="transition hover:text-farm-wheat">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-extrabold text-white">Useful Tools</h3>
+                <ul class="mt-4 space-y-3 text-sm">
+                    <li><a href="plant-doctor.html" class="transition hover:text-farm-wheat">AI Plant Doctor</a></li>
+                    <li><a href="crop-planner.html" class="transition hover:text-farm-wheat">Crop Planner</a></li>
+                    <li><a href="compost-calculator.html" class="transition hover:text-farm-wheat">Compost
+                            Calculator</a></li>
+                    <li><a href="soil-health.html" class="transition hover:text-farm-wheat">Soil Health</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-extrabold text-white">Your Farm, Your Future</h3>
+                <p class="mt-4 text-sm leading-6 text-stone-400">Learn each season, care for the soil, and make informed
+                    farming decisions.</p>
+                <div class="mt-4 flex items-center gap-2 text-sm font-semibold text-farm-wheat">
+                    <i data-lucide="sunrise" class="h-5 w-5"></i> Grow naturally. Grow wisely.
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10">
+            <div
+                class="mx-auto flex max-w-7xl flex-col items-center justify-center gap-3 px-4 py-5 text-center text-xs text-stone-400 sm:flex-row sm:items-center sm:justify-center sm:px-6 lg:px-8">
+                <p class="text-center">© <span id="current-year">2026</span> Farmiq. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const currentYear = document.getElementById('current-year');
+        if (currentYear) currentYear.textContent = new Date().getFullYear();
+
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuButton && mobileMenu) {
+            menuButton.addEventListener('click', () => {
+                const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+                menuButton.setAttribute('aria-expanded', String(!isExpanded));
+                menuButton.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
+                mobileMenu.classList.toggle('hidden');
+
+                const menuIcon = menuButton.querySelector('[data-lucide]');
+                if (menuIcon) {
+                    menuIcon.setAttribute('data-lucide', isExpanded ? 'menu' : 'x');
+                    lucide.createIcons();
+                }
+            });
+
+            mobileMenu.querySelectorAll('a[href^="#"]').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuButton.setAttribute('aria-expanded', 'false');
+                    menuButton.setAttribute('aria-label', 'Open navigation menu');
+                    const menuIcon = menuButton.querySelector('[data-lucide]');
+                    if (menuIcon) {
+                        menuIcon.setAttribute('data-lucide', 'menu');
+                        lucide.createIcons();
+                    }
+                });
+            });
+        }
+    </script>
+    <script src="js/script.js" defer></script>
+</body>
+
+</html>

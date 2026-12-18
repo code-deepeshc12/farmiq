@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crop Planner | Farmiq</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="min-h-screen bg-[#fbf7ed] text-stone-800">
+  <header class="bg-[#173625] text-white"><nav class="mx-auto flex max-w-7xl justify-between px-5 py-4"><a href="dashboard.html" class="text-2xl font-black">Farmiq<span class="text-[#e8c77a]">.</span></a><a href="dashboard.html" class="font-bold">Dashboard</a></nav></header>
+  <main class="mx-auto max-w-6xl px-5 py-10">
+    <h1 class="text-4xl font-black text-[#173625]">Crop Planner</h1>
+    <form class="mt-8 grid gap-4 rounded-2xl bg-white p-6 shadow md:grid-cols-2">
+      <label class="font-bold">Crop name<input name="name" required></label>
+      <label class="font-bold">Variety<input name="variety"></label>
+      <label class="font-bold">Area<input name="area" type="number" min="0" step="0.01"></label>
+      <label class="font-bold">Unit<select name="areaUnit"><option value="acre">Acre</option><option value="hectare">Hectare</option><option value="ropani">Ropani</option></select></label>
+      <label class="font-bold">Planting date<input name="plantingDate" type="date"></label>
+      <label class="font-bold">Status<select name="status"><option>planned</option><option>planted</option><option>growing</option><option>harvested</option></select></label>
+      <button class="rounded-xl bg-[#244b35] px-5 py-3 font-bold text-white md:col-span-2" type="submit">Save crop plan</button>
+    </form>
+    <section class="mt-8"><h2 class="text-2xl font-black text-[#173625]">Your plans</h2><div data-crop-list class="mt-4 grid gap-4 md:grid-cols-2"></div></section>
+  </main>
+  <script src="js/script.js"></script><script src="js/crop-planner.js"></script>
+</body>
+</html>

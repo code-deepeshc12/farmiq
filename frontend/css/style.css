@@ -1,0 +1,43 @@
+:root {
+  --forest: #244b35;
+  --deep: #173625;
+  --leaf: #47784f;
+  --cream: #fbf7ed;
+  --wheat: #e8c77a;
+  --clay: #a85f3b;
+  --border: #d9dfd2;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--cream); color: #292524; }
+button, input, select, textarea { font: inherit; }
+.container { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+.page-header { background: var(--deep); color: #fff; }
+.nav { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
+.brand { color: #fff; text-decoration: none; font-size: 1.5rem; font-weight: 900; }
+.brand span { color: var(--wheat); }
+.nav-links { display: flex; align-items: center; gap: 1rem; }
+.nav-links a { color: #fff; text-decoration: none; font-weight: 700; }
+.card { background: #fff; border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; box-shadow: 0 10px 30px rgba(36,75,53,.08); }
+.grid { display: grid; gap: 1rem; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.hero { margin: 2rem 0; padding: 2.5rem; border-radius: 1.25rem; background: var(--forest); color: #fff; }
+.btn { display: inline-block; border: 0; border-radius: .75rem; padding: .8rem 1.1rem; background: var(--forest); color: #fff; text-decoration: none; font-weight: 800; cursor: pointer; }
+.btn.secondary { background: var(--wheat); color: var(--deep); }
+.form-grid { display: grid; gap: 1rem; }
+label { display: block; margin-bottom: .45rem; font-weight: 800; }
+input, select, textarea { width: 100%; border: 1px solid #d6d3d1; border-radius: .75rem; padding: .8rem; background: #fff; }
+.notice, .result { margin-top: 1rem; border-radius: .75rem; padding: 1rem; border: 1px solid var(--border); background: #fff; }
+.result.error { border-color: #fecaca; background: #fef2f2; color: #991b1b; }
+.footer { margin-top: 3rem; background: var(--deep); color: #fff; padding: 2rem 0; text-align: center; }
+.hidden { display: none !important; }
+@media (max-width: 760px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .nav { position: relative; flex-wrap: wrap; }
+  .nav-links { width: 100%; display: none; flex-direction: column; align-items: flex-start; padding: .75rem 0; }
+  .nav-links.open { display: flex; }
+  .menu-button { display: inline-block; }
+}
+@media (min-width: 761px) { .menu-button { display: none; } }

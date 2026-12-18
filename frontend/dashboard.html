@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Farmiq</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        farm: {
+                            forest: '#244b35',
+                            deep: '#173625',
+                            leaf: '#47784f',
+                            cream: '#fbf7ed',
+                            wheat: '#e8c77a',
+                            clay: '#a85f3b',
+                            soil: '#72513b'
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 12px 35px rgba(36, 75, 53, 0.09)'
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+
+<body class="min-h-screen bg-farm-cream text-gray-900">
+
+    <!-- Navigation -->
+    <header class="bg-[#173625] text-white shadow-md">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
+
+            <a href="index.html" class="flex items-center gap-2.5" aria-label="Farmiq home">
+                <span
+                    class="flex h-11 w-11 items-center justify-center rounded-2xl bg-farm-forest text-farm-wheat shadow-sm">
+                    <i data-lucide="sprout" class="h-6 w-6"></i>
+                </span>
+
+                <span>
+                    <span class="block text-2xl font-black tracking-tight text-white">
+                        Farmiq<span class="text-[#e8c77a]">.</span>
+                    </span>
+                </span>
+            </a>
+
+            <button id="menuButton" type="button"
+                class="rounded-lg border border-white px-4 py-2 font-semibold text-white md:hidden"
+                aria-expanded="false">
+                Menu
+            </button>
+
+            <nav id="mainMenu"
+                class="hidden absolute left-0 right-0 top-[72px] z-50 flex-col items-center gap-4 bg-[#173625] px-5 py-5 md:static md:flex md:flex-1 md:flex-row md:items-center md:justify-center md:gap-6 md:bg-transparent md:p-0">
+
+                <a href="dashboard.html" class="font-semibold text-[#e8c77a]">
+                    Dashboard
+                </a>
+
+                <a href="plant-doctor.html" class="text-white hover:text-[#e8c77a]">
+                    Plant Doctor
+                </a>
+
+                <a href="pest-identifier.html" class="text-white hover:text-[#e8c77a]">
+                    Pest Identifier
+                </a>
+
+                <a href="crop-planner.html" class="text-white hover:text-[#e8c77a]">
+                    Crop Planner
+                </a>
+
+                <a href="farm-tasks.html" class="text-white hover:text-[#e8c77a]">
+                    Farm Tasks
+                </a>
+
+                <a href="login.html"
+                    class="rounded-lg bg-[#e8c77a] px-4 py-2 font-bold text-[#173625] hover:bg-yellow-300 md:absolute md:right-5">
+                    Log Out
+                </a>
+
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- Welcome Section -->
+    <main class="mx-auto max-w-7xl px-5 py-8">
+
+        <section class="rounded-2xl bg-[#244b35] p-6 text-white shadow-lg sm:p-10">
+
+            <p class="mb-3 font-semibold uppercase tracking-widest text-[#e8c77a]">
+                Your Smart Farming Workspace
+            </p>
+
+            <h1 class="mb-4 text-3xl font-extrabold leading-tight sm:text-5xl">
+                Welcome, <span id="welcomeFirstName">Farmer</span>!
+            </h1>
+
+            <p class="mb-7 max-w-2xl text-base leading-7 text-white sm:text-lg">
+                Manage your farm, plan your crops, understand plant problems,
+                and discover practical organic farming methods in one place.
+            </p>
+
+            <div class="flex flex-wrap gap-3">
+
+                <a href="plant-doctor.html"
+                    class="rounded-lg bg-[#e8c77a] px-6 py-3 font-bold text-[#173625] hover:bg-yellow-300">
+                    Check Plant Health
+                </a>
+
+                <a href="crop-planner.html"
+                    class="rounded-lg border-2 border-white px-6 py-3 font-bold text-white hover:bg-white hover:text-[#173625]">
+                    Plan Your Crops
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Overview -->
+        <section class="py-10">
+
+            <div class="mb-6">
+                <h2 class="text-2xl font-extrabold text-[#173625] sm:text-3xl">
+                    Your Farm Overview
+                </h2>
+
+                <p class="mt-2 leading-6 text-gray-700">
+                    Start organizing your daily farming activities with these tools.
+                </p>
+            </div>
+
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+                <!-- Card 1 -->
+                <article class="rounded-xl border border-[#d9dfd2] bg-white p-6 shadow-sm">
+
+                    <p class="mb-3 font-bold uppercase tracking-wide text-[#47784f]">
+                        Plant Health
+                    </p>
+
+                    <h3 class="mb-2 text-xl font-bold text-gray-900">
+                        Plant Doctor
+                    </h3>
+
+                    <p class="mb-5 leading-6 text-gray-700">
+                        Learn about possible plant diseases and health problems.
+                    </p>
+
+                    <a href="plant-doctor.html"
+                        class="inline-block font-bold text-[#244b35] underline underline-offset-4 hover:text-[#47784f]">
+                        Check Plants
+                    </a>
+
+                </article>
+
+
+                <!-- Card 2 -->
+                <article class="rounded-xl border border-[#d9dfd2] bg-white p-6 shadow-sm">
+
+                    <p class="mb-3 font-bold uppercase tracking-wide text-[#47784f]">
+                        Crop Planning
+                    </p>
+
+                    <h3 class="mb-2 text-xl font-bold text-gray-900">
+                        Crop Planner
+                    </h3>
+
+                    <p class="mb-5 leading-6 text-gray-700">
+                        Organize your planting schedule and crop activities.
+                    </p>
+
+                    <a href="crop-planner.html"
+                        class="inline-block font-bold text-[#244b35] underline underline-offset-4 hover:text-[#47784f]">
+                        Plan Crops
+                    </a>
+
+                </article>
+
+
+                <!-- Card 3 -->
+                <article class="rounded-xl border border-[#d9dfd2] bg-white p-6 shadow-sm">
+
+                    <p class="mb-3 font-bold uppercase tracking-wide text-[#47784f]">
+                        Organic Farming
+                    </p>
+
+                    <h3 class="mb-2 text-xl font-bold text-gray-900">
+                        Organic Treatment
+                    </h3>
+
+                    <p class="mb-5 leading-6 text-gray-700">
+                        Explore organic approaches to common crop problems.
+                    </p>
+
+                    <a href="organic-treatment.html"
+                        class="inline-block font-bold text-[#244b35] underline underline-offset-4 hover:text-[#47784f]">
+                        Explore Treatments
+                    </a>
+
+                </article>
+
+
+                <!-- Card 4 -->
+                <article class="rounded-xl border border-[#d9dfd2] bg-white p-6 shadow-sm">
+
+                    <p class="mb-3 font-bold uppercase tracking-wide text-[#47784f]">
+                        Farm Management
+                    </p>
+
+                    <h3 class="mb-2 text-xl font-bold text-gray-900">
+                        Farm Tasks
+                    </h3>
+
+                    <p class="mb-5 leading-6 text-gray-700">
+                        Keep track of farming activities you need to complete.
+                    </p>
+
+                    <a href="farm-tasks.html"
+                        class="inline-block font-bold text-[#244b35] underline underline-offset-4 hover:text-[#47784f]">
+                        Manage Tasks
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- All Farming Tools -->
+        <section class="pb-10">
+
+            <div class="mb-6">
+                <h2 class="text-2xl font-extrabold text-[#173625] sm:text-3xl">
+                    Explore Farming Tools
+                </h2>
+
+                <p class="mt-2 leading-6 text-gray-700">
+                    Choose a tool to help you manage different parts of your farm.
+                </p>
+            </div>
+
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                <a href="plant-doctor.html"
+                    class="rounded-xl border border-[#d9dfd2] bg-white p-5 transition hover:border-[#47784f] hover:bg-[#f2f6ed]">
+                    <h3 class="mb-2 text-lg font-bold text-[#173625]">
+                        Plant Doctor
+                    </h3>
+                    <p class="leading-6 text-gray-700">
+                        Understand plant symptoms and possible diseases.
+                    </p>
+                </a>
+
+
+                <a href="pest-identifier.html"
+                    class="rounded-xl border border-[#d9dfd2] bg-white p-5 transition hover:border-[#47784f] hover:bg-[#f2f6ed]">
+                    <h3 class="mb-2 text-lg font-bold text-[#173625]">
+                        Pest Identifier
+                    </h3>
+                    <p class="leading-6 text-gray-700">
+                        Learn to identify common crop pests and related damage.
+                    </p>
+                </a>
+
+
+                <a href="organic-treatment.html"
+                    class="rounded-xl border border-[#d9dfd2] bg-white p-5 transition hover:border-[#47784f] hover:bg-[#f2f6ed]">
+                    <h3 class="mb-2 text-lg font-bold text-[#173625]">
+                        Organic Treatment
+                    </h3>
+                    <p class="leading-6 text-gray-700">
+                        Explore practical organic crop-care methods.
+                    </p>
+                </a>
+
+
+                <a href="crop-planner.html"
+                    class="rounded-xl border border-[#d9dfd2] bg-white p-5 transition hover:border-[#47784f] hover:bg-[#f2f6ed]">
+                    <h3 class="mb-2 text-lg font-bold text-[#173625]">
+                        Crop Planner
+                    </h3>
+                    <p class="leading-6 text-gray-700">
+                        Organize crops and plan planting activities.
+                    </p>
+                </a>
+
+
+                <a href="compost-calculator.html"
+                    class="rounded-xl border border-[#d9dfd2] bg-white p-5 transition hover:border-[#47784f] hover:bg-[#f2f6ed]">
+                    <h3 class="mb-2 text-lg font-bold text-[#173625]">
+                        Compost Calculator
+                    </h3>
+                    <p class="leading-6 text-gray-700">
+                        Estimate compost requirements for your farming area.
+                    </p>
+                </a>
+
+
+                <a href="soil-health.html"
+                    class="rounded-xl border border-[#d9dfd2] bg-white p-5 transition hover:border-[#47784f] hover:bg-[#f2f6ed]">
+                    <h3 class="mb-2 text-lg font-bold text-[#173625]">
+                        Soil Health
+                    </h3>
+                    <p class="leading-6 text-gray-700">
+                        Learn about soil quality and healthy soil management.
+                    </p>
+                </a>
+
+
+                <a href="watering-assistant.html"
+                    class="rounded-xl border border-[#d9dfd2] bg-white p-5 transition hover:border-[#47784f] hover:bg-[#f2f6ed]">
+                    <h3 class="mb-2 text-lg font-bold text-[#173625]">
+                        Watering Assistant
+                    </h3>
+                    <p class="leading-6 text-gray-700">
+                        Plan watering based on your crops and growing conditions.
+                    </p>
+                </a>
+
+
+                <a href="weather-assistant.html"
+                    class="rounded-xl border border-[#d9dfd2] bg-white p-5 transition hover:border-[#47784f] hover:bg-[#f2f6ed]">
+                    <h3 class="mb-2 text-lg font-bold text-[#173625]">
+                        Weather Assistant
+                    </h3>
+                    <p class="leading-6 text-gray-700">
+                        Get weather-related guidance for farm activities.
+                    </p>
+                </a>
+
+
+                <a href="farm-calculator.html"
+                    class="rounded-xl border border-[#d9dfd2] bg-white p-5 transition hover:border-[#47784f] hover:bg-[#f2f6ed]">
+                    <h3 class="mb-2 text-lg font-bold text-[#173625]">
+                        Farm Calculator
+                    </h3>
+                    <p class="leading-6 text-gray-700">
+                        Calculate useful quantities for everyday farm planning.
+                    </p>
+                </a>
+
+
+                <a href="harvest-manager.html"
+                    class="rounded-xl border border-[#d9dfd2] bg-white p-5 transition hover:border-[#47784f] hover:bg-[#f2f6ed]">
+                    <h3 class="mb-2 text-lg font-bold text-[#173625]">
+                        Harvest Manager
+                    </h3>
+                    <p class="leading-6 text-gray-700">
+                        Organize harvest dates and manage crop records.
+                    </p>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Daily Planning -->
+        <section class="mb-10 rounded-2xl border border-[#e0d8c5] bg-[#f1eddf] p-6 sm:p-8">
+
+            <h2 class="mb-3 text-2xl font-extrabold text-[#173625]">
+                Plan Your Farming Day
+            </h2>
+
+            <p class="mb-6 max-w-3xl leading-7 text-gray-800">
+                Good farm management starts with small, regular activities.
+                Use your Farm Tasks page to organize work and your Crop Planner
+                to prepare for upcoming planting activities.
+            </p>
+
+            <div class="flex flex-wrap gap-3">
+
+                <a href="farm-tasks.html"
+                    class="rounded-lg bg-[#244b35] px-5 py-3 font-bold text-white hover:bg-[#173625]">
+                    Open Farm Tasks
+                </a>
+
+                <a href="crop-planner.html"
+                    class="rounded-lg border-2 border-[#244b35] px-5 py-3 font-bold text-[#173625] hover:bg-white">
+                    Open Crop Planner
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Helpful Reminder -->
+        <section class="mb-10 rounded-xl border-l-4 border-[#a85f3b] bg-white p-5 shadow-sm">
+
+            <h2 class="mb-2 text-lg font-bold text-gray-900">
+                A Helpful Farming Reminder
+            </h2>
+
+            <p class="leading-7 text-gray-800">
+                Check your crops regularly, keep records of farm activities,
+                and use locally suitable organic practices. For serious plant
+                diseases or pest outbreaks, consult a qualified agricultural
+                technician before applying a treatment.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#173625] text-white">
+
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
+
+            <!-- Brand -->
+            <div>
+                <a href="index.html" spellcheck="false"
+                    class="inline-flex items-center gap-2 text-2xl font-black text-white"><i data-lucide="sprout"
+                        class="h-7 w-7 text-farm-wheat"></i>Farmiq<span class="text-farm-clay">.</span></a>
+
+                <p class="mt-3 max-w-xs text-sm leading-6 text-gray-200">
+                    Simple, practical tools for healthier crops and smarter,
+                    more sustainable farming.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="mb-3 font-bold text-[#e8c77a]">
+                    Quick Links
+                </h3>
+
+                <ul class="space-y-2 text-sm text-gray-200">
+                    <li>
+                        <a href="dashboard.html" class="hover:text-white hover:underline">
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="crop-planner.html" class="hover:text-white hover:underline">
+                            Crop Planner
+                        </a>
+                    </li>
+                    <li>
+                        <a href="farm-tasks.html" class="hover:text-white hover:underline">
+                            Farm Tasks
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Farming Tools -->
+            <div>
+                <h3 class="mb-3 font-bold text-[#e8c77a]">
+                    Farming Tools
+                </h3>
+
+                <ul class="space-y-2 text-sm text-gray-200">
+                    <li>
+                        <a href="plant-doctor.html" class="hover:text-white hover:underline">
+                            Plant Doctor
+                        </a>
+                    </li>
+                    <li>
+                        <a href="soil-health.html" class="hover:text-white hover:underline">
+                            Soil Health
+                        </a>
+                    </li>
+                    <li>
+                        <a href="compost-calculator.html" class="hover:text-white hover:underline">
+                            Compost Calculator
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Our Purpose -->
+            <div>
+                <h3 class="mb-3 font-bold text-[#e8c77a]">
+                    Our Purpose
+                </h3>
+
+                <p class="text-sm leading-6 text-gray-200">
+                    Helping farmers make informed decisions through accessible
+                    farming guidance and useful digital tools.
+                </p>
+
+                <a href="index.html"
+                    class="mt-4 inline-block rounded-lg bg-[#e8c77a] px-4 py-2 text-sm font-bold text-[#173625] hover:bg-yellow-300">
+                    Explore Farmiq
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Copyright -->
+        <div class="border-t border-white/20 px-5 py-4">
+            <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row">
+
+                <p class="w-full text-center text-xs leading-5 text-gray-300">
+                    © <span id="currentYear"></span> Farmiq. All rights reserved.
+                </p>
+
+                <p class="text-center text-xs leading-5 text-gray-300 sm:whitespace-nowrap">
+                    Growing smarter, naturally.
+                </p>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Small JavaScript for the mobile menu, year, welcome name, and icons -->
+    <script>
+        const menuButton = document.getElementById("menuButton");
+        const mainMenu = document.getElementById("mainMenu");
+
+        menuButton.addEventListener("click", function () {
+            const isHidden = mainMenu.classList.toggle("hidden");
+
+            menuButton.textContent = isHidden ? "Menu" : "Close";
+            menuButton.setAttribute("aria-expanded", String(!isHidden));
+        });
+
+        // Update current year
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        // Display the farmer's first name
+        const nameKeys = [
+            "firstName",
+            "first_name",
+            "userName",
+            "username",
+            "name",
+            "user",
+            "currentUser"
+        ];
+
+        for (const storage of [localStorage, sessionStorage]) {
+            for (const key of nameKeys) {
+                const value = storage.getItem(key);
+                if (!value) continue;
+
+                let firstName = value;
+
+                try {
+                    const user = JSON.parse(value);
+
+                    if (user && typeof user === "object") {
+                        firstName =
+                            user.firstName ||
+                            user.first_name ||
+                            user.name ||
+                            user.username ||
+                            "";
+                    }
+                } catch (_) {
+                    // The saved value is plain text.
+                }
+
+                firstName = String(firstName).trim().split(/\s+/)[0];
+
+                if (firstName) {
+                    document.getElementById("welcomeFirstName").textContent =
+                        firstName;
+                    break;
+                }
+            }
+
+            if (
+                document.getElementById("welcomeFirstName").textContent !==
+                "Farmer"
+            ) {
+                break;
+            }
+        }
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+
+    <script src="js/script.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harvest Manager | Farmiq</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="min-h-screen bg-[#fbf7ed] text-stone-800">
+  <header class="bg-[#173625] text-white"><nav class="mx-auto flex max-w-7xl justify-between px-5 py-4"><a href="dashboard.html" class="text-2xl font-black">Farmiq<span class="text-[#e8c77a]">.</span></a><a href="dashboard.html" class="font-bold">Dashboard</a></nav></header>
+  <main class="mx-auto max-w-6xl px-5 py-10"><h1 class="text-4xl font-black text-[#173625]">Harvest Manager</h1>
+    <form class="mt-8 grid gap-4 rounded-2xl bg-white p-6 shadow md:grid-cols-2"><label class="font-bold">Crop name<input name="cropName" required></label><label class="font-bold">Harvest date<input name="harvestDate" type="date" required></label><label class="font-bold">Quantity<input name="quantity" type="number" min="0" step="0.01" required></label><label class="font-bold">Unit<select name="unit"><option>kg</option><option>ton</option><option>quintal</option><option>piece</option><option>crate</option><option>bag</option></select></label><label class="font-bold">Quality<select name="quality"><option>excellent</option><option selected>good</option><option>average</option><option>poor</option></select></label><label class="font-bold md:col-span-2">Notes<textarea name="notes" rows="3"></textarea></label><button class="rounded-xl bg-[#244b35] px-5 py-3 font-bold text-white md:col-span-2" type="submit">Save harvest</button></form>
+    <section class="mt-8"><h2 class="text-2xl font-black text-[#173625]">Harvest records</h2><div data-harvest-list class="mt-4 grid gap-4 md:grid-cols-2"></div></section>
+  </main>
+  <script src="js/script.js"></script><script src="js/harvest-manager.js"></script>
+</body>
+</html>

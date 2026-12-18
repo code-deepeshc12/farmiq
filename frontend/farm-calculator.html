@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Farm Calculator | Farmiq</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="min-h-screen bg-[#fbf7ed] text-stone-800">
+  <header class="bg-[#173625] text-white"><nav class="mx-auto flex max-w-7xl justify-between px-5 py-4"><a href="dashboard.html" class="text-2xl font-black">Farmiq<span class="text-[#e8c77a]">.</span></a><a href="dashboard.html" class="font-bold">Dashboard</a></nav></header>
+  <main class="mx-auto max-w-4xl px-5 py-10"><h1 class="text-4xl font-black text-[#173625]">Farm Area Calculator</h1>
+    <form class="mt-8 grid gap-5 rounded-2xl bg-white p-6 shadow"><label class="font-bold">Length (metres)<input name="length" type="number" min="0" step="0.01" required></label><label class="font-bold">Width (metres)<input name="width" type="number" min="0" step="0.01" required></label><button class="rounded-xl bg-[#244b35] px-5 py-3 font-bold text-white" type="submit">Calculate area</button></form>
+    <div data-result class="mt-5 hidden rounded-xl border bg-white p-5"></div>
+  </main>
+  <script src="js/script.js"></script><script src="js/farm-calculator.js"></script>
+</body>
+</html>

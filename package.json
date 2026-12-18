@@ -1,0 +1,11 @@
+{
+  "name": "farmiq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Farmiq frontend and backend application",
+  "scripts": {
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev",
+    "check": "npm --prefix backend run check"
+  }
+}

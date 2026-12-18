@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Farm Tasks | Farmiq</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="min-h-screen bg-[#fbf7ed] text-stone-800">
+  <header class="bg-[#173625] text-white"><nav class="mx-auto flex max-w-7xl justify-between px-5 py-4"><a href="dashboard.html" class="text-2xl font-black">Farmiq<span class="text-[#e8c77a]">.</span></a><a href="dashboard.html" class="font-bold">Dashboard</a></nav></header>
+  <main class="mx-auto max-w-6xl px-5 py-10"><h1 class="text-4xl font-black text-[#173625]">Farm Tasks</h1>
+    <form class="mt-8 grid gap-4 rounded-2xl bg-white p-6 shadow md:grid-cols-2"><label class="font-bold md:col-span-2">Title<input name="title" required maxlength="200"></label><label class="font-bold md:col-span-2">Description<textarea name="description" rows="3"></textarea></label><label class="font-bold">Category<select name="category"><option value="planting">Planting</option><option value="watering">Watering</option><option value="fertilizing">Fertilizing</option><option value="pest-control">Pest control</option><option value="harvest">Harvest</option><option value="maintenance">Maintenance</option></select></label><label class="font-bold">Priority<select name="priority"><option>low</option><option selected>medium</option><option>high</option></select></label><label class="font-bold">Due date<input name="dueDate" type="date"></label><button class="rounded-xl bg-[#244b35] px-5 py-3 font-bold text-white" type="submit">Add task</button></form>
+    <section class="mt-8"><h2 class="text-2xl font-black text-[#173625]">Task list</h2><div data-task-list class="mt-4 grid gap-4 md:grid-cols-2"></div></section>
+  </main>
+  <script src="js/script.js"></script><script src="js/farm-tasks.js"></script>
+</body>
+</html>
