@@ -9,19 +9,23 @@ function showAuthMessage(message, isError = true) {
   }
 
   messageElement.textContent = message;
-  messageElement.classList.remove("hidden");
-  messageElement.classList.toggle("text-red-700", isError);
-  messageElement.classList.toggle("text-green-700", !isError);
+  messageElement.classList.toggle("success", !isError);
 }
 
-function saveSession(payload) {
+function saveSession(payload, remember = true) {
   if (!payload.token || !payload.data) {
     throw new Error("The server returned an incomplete sign-in response");
   }
 
-  localStorage.setItem("farmiqToken", payload.token);
-  localStorage.setItem("farmiqUser", JSON.stringify(payload.data));
-  localStorage.setItem("firstName", payload.data.fullName || "");
+  const sessionKeys = ["farmiqToken", "farmiqUser", "firstName"];
+  for (const storage of [localStorage, sessionStorage]) {
+    sessionKeys.forEach((key) => storage.removeItem(key));
+  }
+
+  const storage = remember ? localStorage : sessionStorage;
+  storage.setItem("farmiqToken", payload.token);
+  storage.setItem("farmiqUser", JSON.stringify(payload.data));
+  storage.setItem("firstName", payload.data.fullName || "");
 }
 
 async function postJson(path, body) {
@@ -56,8 +60,8 @@ if (loginForm) {
 
   function updateLoginMethod() {
     const usingPhone = loginMethod?.value === "phone";
-    document.getElementById("email-field")?.classList.toggle("hidden", usingPhone);
-    document.getElementById("phone-field")?.classList.toggle("hidden", !usingPhone);
+    document.getElementById("email-field")?.classList.toggle("auth-hidden", usingPhone);
+    document.getElementById("phone-field")?.classList.toggle("auth-hidden", !usingPhone);
     emailInput?.toggleAttribute("disabled", usingPhone);
     phoneInput?.toggleAttribute("disabled", !usingPhone);
     emailInput?.toggleAttribute("required", !usingPhone);
@@ -73,6 +77,7 @@ if (loginForm) {
     passwordInput.type = showing ? "text" : "password";
     event.currentTarget.setAttribute("aria-pressed", String(showing));
     event.currentTarget.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+    event.currentTarget.textContent = showing ? "Hide" : "Show";
   });
 
   loginForm.addEventListener("submit", async (event) => {
@@ -88,14 +93,16 @@ if (loginForm) {
     else body.email = emailInput.value.trim();
 
     button.disabled = true;
+    button.setAttribute("aria-busy", "true");
     try {
       const payload = await postJson("/api/auth/login", body);
-      saveSession(payload);
+      saveSession(payload, document.getElementById("remember-me")?.checked !== false);
       window.location.assign("dashboard.html");
     } catch (error) {
       showAuthMessage(error.message);
     } finally {
       button.disabled = false;
+      button.removeAttribute("aria-busy");
     }
   });
 }
@@ -106,13 +113,16 @@ if (registerForm) {
 
     const formData = new FormData(registerForm);
     const body = Object.fromEntries(formData.entries());
+    const confirmation = document.getElementById("confirm-password");
     if (body.password !== body.confirmPassword) {
-      showAuthMessage("Passwords do not match.");
+      confirmation.setCustomValidity("Passwords do not match.");
+      confirmation.reportValidity();
       return;
     }
 
     const button = registerForm.querySelector('[type="submit"]');
     button.disabled = true;
+    button.setAttribute("aria-busy", "true");
     try {
       const payload = await postJson("/api/auth/register", body);
       saveSession(payload);
@@ -121,9 +131,26 @@ if (registerForm) {
       showAuthMessage(error.message);
     } finally {
       button.disabled = false;
+      button.removeAttribute("aria-busy");
     }
   });
+
+  document.getElementById("confirm-password")?.addEventListener("input", (event) => {
+    event.currentTarget.setCustomValidity("");
+  });
 }
+
+document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.passwordToggle);
+    if (!input) return;
+    const showing = input.type === "password";
+    input.type = showing ? "text" : "password";
+    button.textContent = showing ? "Hide" : "Show";
+    button.setAttribute("aria-pressed", String(showing));
+    button.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+  });
+});
 
 function loadGoogleIdentityServices() {
   if (window.google?.accounts?.id) return Promise.resolve();
@@ -154,6 +181,7 @@ function loadGoogleIdentityServices() {
 async function initializeGoogleSignIn() {
   const containers = document.querySelectorAll("[data-google-sign-in]");
   if (!containers.length) return;
+  const note = document.querySelector("[data-google-note]");
 
   try {
     const configResponse = await fetch("/api/auth/google/config");
@@ -162,9 +190,7 @@ async function initializeGoogleSignIn() {
       throw new Error(config.message || "Unable to load Google sign-in configuration");
     }
     if (!config.enabled || !config.clientId) {
-      containers.forEach((container) => {
-        container.textContent = "Google sign-in is not configured on this server.";
-      });
+      if (note) note.textContent = "Google sign-in is unavailable until the server is configured with a Google OAuth client ID.";
       return;
     }
 
@@ -178,7 +204,7 @@ async function initializeGoogleSignIn() {
         });
         try {
           const payload = await postJson("/api/auth/google", { credential });
-          saveSession(payload);
+          saveSession(payload, true);
           window.location.assign("dashboard.html");
         } catch (error) {
           showAuthMessage(error.message);
@@ -197,9 +223,7 @@ async function initializeGoogleSignIn() {
       });
     });
   } catch (error) {
-    containers.forEach((container) => {
-      container.textContent = error.message;
-    });
+    if (note) note.textContent = error.message;
   }
 }
 

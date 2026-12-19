@@ -1,21 +1,195 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crop Planner | Farmiq</title><script src="https://cdn.tailwindcss.com"></script></head>
-<body class="min-h-screen bg-[#fbf7ed] text-stone-800">
-  <header class="bg-[#173625] text-white"><nav class="mx-auto flex max-w-7xl justify-between px-5 py-4"><a href="dashboard.html" class="text-2xl font-black">Farmiq<span class="text-[#e8c77a]">.</span></a><a href="dashboard.html" class="font-bold">Dashboard</a></nav></header>
-  <main class="mx-auto max-w-6xl px-5 py-10">
-    <h1 class="text-4xl font-black text-[#173625]">Crop Planner</h1>
-    <form class="mt-8 grid gap-4 rounded-2xl bg-white p-6 shadow md:grid-cols-2">
-      <label class="font-bold">Crop name<input name="name" required></label>
-      <label class="font-bold">Variety<input name="variety"></label>
-      <label class="font-bold">Area<input name="area" type="number" min="0" step="0.01"></label>
-      <label class="font-bold">Unit<select name="areaUnit"><option value="acre">Acre</option><option value="hectare">Hectare</option><option value="ropani">Ropani</option></select></label>
-      <label class="font-bold">Planting date<input name="plantingDate" type="date"></label>
-      <label class="font-bold">Status<select name="status"><option>planned</option><option>planted</option><option>growing</option><option>harvested</option></select></label>
-      <button class="rounded-xl bg-[#244b35] px-5 py-3 font-bold text-white md:col-span-2" type="submit">Save crop plan</button>
-    </form>
-    <section class="mt-8"><h2 class="text-2xl font-black text-[#173625]">Your plans</h2><div data-crop-list class="mt-4 grid gap-4 md:grid-cols-2"></div></section>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan crops, planting dates, growing areas, and expected harvests in your Farmiq workspace.">
+  <meta name="theme-color" content="#f7f8f3">
+  <title>Crop Planner | Farmiq</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            farm: {
+              deep: "#173625",
+              forest: "#244b35",
+              ink: "#1d2b22",
+              cream: "#f7f8f3",
+              wheat: "#e8c77a",
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="min-h-screen bg-farm-cream font-sans text-farm-ink antialiased">
+  <a class="dashboard-skip-link" href="#main-content">Skip to crop planner</a>
+
+  <header class="dashboard-header">
+    <div class="dashboard-header-inner">
+      <a class="dashboard-brand" href="dashboard.html" aria-label="Farmiq dashboard">
+        <span class="dashboard-brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg>
+        </span>
+        <span>
+          <span class="dashboard-brand-name">Farmiq<span>.</span></span>
+          <span class="dashboard-brand-caption">Rooted in nature</span>
+        </span>
+      </a>
+      <nav class="dashboard-nav" id="dashboard-navigation" data-nav-links aria-label="Main navigation">
+        <a href="dashboard.html">Overview</a>
+        <a href="crop-planner.html">Crop planner</a>
+        <a href="farm-tasks.html">Farm tasks</a>
+        <a href="plant-doctor.html">Plant doctor</a>
+      </nav>
+      <div class="dashboard-account">
+        <span class="dashboard-account-avatar" aria-hidden="true">F</span>
+        <button class="dashboard-signout" type="button" data-sign-out>Sign out</button>
+      </div>
+      <button class="dashboard-menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="dashboard-navigation" aria-label="Toggle navigation">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="mx-auto w-[calc(100%_-_28px)] max-w-[1240px] pb-20 pt-5 sm:w-[calc(100%_-_32px)] sm:pt-6 md:w-[calc(100%_-_48px)] md:pt-[26px]" id="main-content">
+    <section class="relative isolate min-h-[340px] overflow-hidden rounded-[27px] bg-gradient-to-br from-farm-deep via-[#254e36] to-[#3b6541] p-8 text-white md:p-[clamp(30px,5vw,55px)] max-md:min-h-[355px] max-md:pb-[67px] max-sm:min-h-[360px] max-sm:rounded-[21px] max-sm:px-[21px] max-sm:pb-[66px] max-sm:pt-[29px]" aria-labelledby="planner-title">
+      <div class="relative z-10 max-w-[620px]">
+        <p class="m-0 inline-flex items-center gap-[9px] text-[10px] font-extrabold uppercase tracking-[.15em] text-[#e4d7ad]"><span class="size-[7px] rounded-full bg-[#d6bd77] shadow-[0_0_0_4px_rgba(214,189,119,0.12)]"></span>Plan your growing season</p>
+        <h1 class="mb-3 mt-[17px] text-[clamp(36px,5vw,58px)] font-extrabold leading-[1.02] tracking-[-.055em] max-sm:text-[clamp(34px,10vw,46px)]" id="planner-title">Make a plan.<br><span class="text-[#d9c687]">Grow with purpose.</span></h1>
+        <p class="m-0 max-w-[510px] text-sm leading-[1.75] text-white/75 max-sm:text-xs">Keep crop choices, field areas, and important dates together. A clear plan helps you stay organized from planting through harvest.</p>
+        <div class="mt-5 flex items-center gap-5 max-sm:mt-[17px] max-sm:flex-col max-sm:items-start max-sm:gap-[13px]">
+          <a class="inline-flex items-center gap-3 rounded-[10px] bg-[#e9d79c] px-4 py-3 text-xs font-extrabold text-[#203d2c] no-underline transition hover:-translate-y-px hover:bg-[#f2e4b7]" href="#crop-plan-form">Create a crop plan <span class="text-[17px] leading-none" aria-hidden="true">→</span></a>
+          <a class="text-xs font-extrabold text-white/85 no-underline hover:text-white hover:underline hover:underline-offset-4" href="dashboard.html">Back to overview</a>
+        </div>
+      </div>
+      <div class="absolute bottom-[34px] right-[-9px] z-0 w-[min(44%,460px)] opacity-80 max-lg:bottom-[34px] max-lg:right-[-42px] max-lg:w-[46%] max-lg:opacity-55 max-md:bottom-10 max-md:right-[-65px] max-md:w-[47%] max-md:opacity-30 max-sm:bottom-[42px] max-sm:right-[-52px] max-sm:w-[68%] max-sm:opacity-20" aria-hidden="true">
+        <svg class="block h-auto w-full" viewBox="0 0 430 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="300" cy="73" r="31" fill="#E8C77A"/>
+          <path d="M0 180c55-43 105-62 159-33 42 23 79 31 127-5 51-38 96-48 144-24v162H0V180Z" fill="#52794E"/>
+          <path d="M0 211c62-39 107-42 156-14 55 31 95 39 150 1 40-28 79-31 124-9v91H0v-69Z" fill="#77905C"/>
+          <path d="M44 280c46-50 86-82 126-104m-65 104c29-47 54-76 76-94m-19 94c12-36 22-62 34-80m145 80c-46-50-86-82-126-104m65 104c-29-47-54-76-76-94m19 94c-12-36-22-62-34-80" stroke="#E4D39C" stroke-opacity=".7" stroke-width="2"/>
+          <path d="M0 251c68-24 115-14 164 10 54 27 91 23 146-5 42-21 77-22 120-7v31H0v-29Z" fill="#31543A"/>
+        </svg>
+      </div>
+      <ol class="absolute bottom-[18px] left-[clamp(22px,4vw,48px)] right-[clamp(22px,4vw,48px)] z-10 m-0 flex list-none gap-[clamp(18px,4vw,54px)] border-t border-white/20 pt-[14px] text-[10px] font-bold uppercase tracking-[.09em] text-white/75 max-sm:left-[17px] max-sm:right-[17px] max-sm:justify-between max-sm:gap-2 max-sm:text-[8px]" aria-label="Planning stages">
+        <li class="flex items-center gap-[7px] max-sm:gap-1"><span class="text-[9px] text-[#dfc982]">01</span>Plan</li>
+        <li class="flex items-center gap-[7px] max-sm:gap-1"><span class="text-[9px] text-[#dfc982]">02</span>Plant</li>
+        <li class="flex items-center gap-[7px] max-sm:gap-1"><span class="text-[9px] text-[#dfc982]">03</span>Grow</li>
+        <li class="flex items-center gap-[7px] max-sm:gap-1"><span class="text-[9px] text-[#dfc982]">04</span>Harvest</li>
+      </ol>
+    </section>
+
+    <section class="mt-[22px] grid gap-[18px] md:grid-cols-[minmax(0,1.2fr)_minmax(245px,0.8fr)] lg:grid-cols-[minmax(0,1.45fr)_minmax(270px,0.75fr)] max-md:grid-cols-1" aria-label="Create a crop plan">
+      <div class="rounded-[20px] border border-[#e7ebe4] bg-white p-[clamp(21px,3vw,30px)] shadow-[0_16px_38px_rgba(27,55,37,0.08)] max-sm:rounded-2xl max-sm:px-[17px] max-sm:py-5">
+        <div class="mb-6 flex items-center gap-[13px]">
+          <span class="grid size-[43px] shrink-0 place-items-center rounded-[14px] border border-[#e2ebdf] bg-[#f0f5ec] text-farm-forest" aria-hidden="true"><svg class="size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"></path><path d="M12 15c-4 0-6-2-6-6 4 0 6 2 6 6Z"></path><path d="M12 12c0-4 2-6 6-6 0 4-2 6-6 6Z"></path></svg></span>
+          <div><p class="mb-[5px] mt-0 text-[9px] font-extrabold uppercase tracking-[.15em] text-[#839080]">Start with the essentials</p><h2 class="m-0 text-[21px] font-extrabold tracking-[-.035em]">Plan a crop</h2></div>
+        </div>
+
+        <form class="grid grid-cols-1 gap-x-[14px] gap-y-4 sm:grid-cols-2 max-sm:gap-y-[14px]" id="crop-plan-form">
+          <label class="flex min-w-0 flex-col gap-[7px] text-[11px] font-bold text-[#35443a]" for="crop-name">
+            <span>Crop name <span class="text-[#ad6245]" aria-hidden="true">*</span></span>
+            <input class="h-[42px] w-full min-w-0 rounded-[9px] border border-[#e0e6dd] bg-[#fbfcfa] px-3 text-xs font-normal text-[#28372d] outline-none transition placeholder:text-[#a0a9a0] focus:border-[#83a17c] focus:bg-white focus:ring-2 focus:ring-[#47784f]/10" id="crop-name" name="name" type="text" placeholder="e.g. Tomatoes" required maxlength="100">
+          </label>
+          <label class="flex min-w-0 flex-col gap-[7px] text-[11px] font-bold text-[#35443a]" for="crop-variety">
+            <span>Variety <small class="ml-[5px] text-[9px] font-medium text-[#89938a]">Optional</small></span>
+            <input class="h-[42px] w-full min-w-0 rounded-[9px] border border-[#e0e6dd] bg-[#fbfcfa] px-3 text-xs font-normal text-[#28372d] outline-none transition placeholder:text-[#a0a9a0] focus:border-[#83a17c] focus:bg-white focus:ring-2 focus:ring-[#47784f]/10" id="crop-variety" name="variety" type="text" placeholder="e.g. Roma" maxlength="100">
+          </label>
+          <label class="flex min-w-0 flex-col gap-[7px] text-[11px] font-bold text-[#35443a]" for="crop-area">
+            <span>Growing area</span>
+            <input class="h-[42px] w-full min-w-0 rounded-[9px] border border-[#e0e6dd] bg-[#fbfcfa] px-3 text-xs font-normal text-[#28372d] outline-none transition placeholder:text-[#a0a9a0] focus:border-[#83a17c] focus:bg-white focus:ring-2 focus:ring-[#47784f]/10" id="crop-area" name="area" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 0.5">
+          </label>
+          <label class="flex min-w-0 flex-col gap-[7px] text-[11px] font-bold text-[#35443a]" for="crop-area-unit">
+            <span>Area unit</span>
+            <select class="h-[42px] w-full min-w-0 rounded-[9px] border border-[#e0e6dd] bg-[#fbfcfa] px-3 text-xs font-normal text-[#28372d] outline-none transition focus:border-[#83a17c] focus:bg-white focus:ring-2 focus:ring-[#47784f]/10" id="crop-area-unit" name="areaUnit">
+              <option value="acre">Acres</option><option value="hectare">Hectares</option><option value="ropani">Ropani</option><option value="bigha">Bigha</option><option value="sqft">Square feet</option>
+            </select>
+          </label>
+          <label class="flex min-w-0 flex-col gap-[7px] text-[11px] font-bold text-[#35443a]" for="planting-date">
+            <span>Planting date</span>
+            <input class="h-[42px] w-full min-w-0 rounded-[9px] border border-[#e0e6dd] bg-[#fbfcfa] px-3 text-xs font-normal text-[#28372d] outline-none transition focus:border-[#83a17c] focus:bg-white focus:ring-2 focus:ring-[#47784f]/10" id="planting-date" name="plantingDate" type="date">
+          </label>
+          <label class="flex min-w-0 flex-col gap-[7px] text-[11px] font-bold text-[#35443a]" for="harvest-date">
+            <span>Expected harvest</span>
+            <input class="h-[42px] w-full min-w-0 rounded-[9px] border border-[#e0e6dd] bg-[#fbfcfa] px-3 text-xs font-normal text-[#28372d] outline-none transition focus:border-[#83a17c] focus:bg-white focus:ring-2 focus:ring-[#47784f]/10" id="harvest-date" name="expectedHarvestDate" type="date">
+          </label>
+          <label class="col-span-full flex min-w-0 flex-col gap-[7px] text-[11px] font-bold text-[#35443a] max-sm:col-span-1" for="crop-status">
+            <span>Current stage</span>
+            <select class="h-[42px] w-full min-w-0 rounded-[9px] border border-[#e0e6dd] bg-[#fbfcfa] px-3 text-xs font-normal text-[#28372d] outline-none transition focus:border-[#83a17c] focus:bg-white focus:ring-2 focus:ring-[#47784f]/10" id="crop-status" name="status">
+              <option value="planned">Planned</option><option value="planted">Planted</option><option value="growing">Growing</option><option value="harvested">Harvested</option><option value="failed">Needs attention</option>
+            </select>
+          </label>
+          <label class="col-span-full flex min-w-0 flex-col gap-[7px] text-[11px] font-bold text-[#35443a] max-sm:col-span-1" for="crop-notes">
+            <span>Field notes <small class="ml-[5px] text-[9px] font-medium text-[#89938a]">Optional</small></span>
+            <textarea class="min-h-[87px] w-full min-w-0 resize-y rounded-[9px] border border-[#e0e6dd] bg-[#fbfcfa] px-3 py-[11px] text-xs font-normal leading-[1.55] text-[#28372d] outline-none transition placeholder:text-[#a0a9a0] focus:border-[#83a17c] focus:bg-white focus:ring-2 focus:ring-[#47784f]/10" id="crop-notes" name="notes" rows="3" maxlength="2000" placeholder="Add reminders about this crop, field, or season..."></textarea>
+          </label>
+          <p class="col-span-full m-0 rounded-[9px] border border-[#dfe8d8] bg-[#f5f8f2] px-3 py-[10px] text-[11px] leading-[1.5] text-[#3e6242] data-[state=warning]:border-[#eee1bd] data-[state=warning]:bg-[#fffaed] data-[state=warning]:text-[#745a22] data-[state=error]:border-[#f0d7cf] data-[state=error]:bg-[#fff5f1] data-[state=error]:text-[#8d4636]" data-planner-status role="status" aria-live="polite" hidden></p>
+          <div class="col-span-full mt-0.5 flex items-center justify-between gap-3 max-sm:items-stretch max-sm:flex-col">
+            <p class="m-0 text-[10px] text-[#818b81]"><span class="text-[#ad6245]" aria-hidden="true">*</span> Required field</p>
+            <button class="inline-flex min-h-[42px] items-center justify-center gap-[11px] rounded-[10px] bg-farm-forest px-4 text-[11px] font-extrabold text-white transition hover:-translate-y-px hover:bg-[#315d3d] disabled:cursor-wait disabled:opacity-70 max-sm:w-full" type="submit">
+              Save crop plan
+              <svg class="size-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="relative overflow-hidden rounded-[20px] border border-[#e7ebe4] bg-[radial-gradient(circle_at_100%_0,rgba(220,232,211,0.7),transparent_30%),#f6f8f2] px-6 py-[26px] shadow-[0_16px_38px_rgba(27,55,37,0.08)] max-md:p-[23px]" aria-labelledby="planner-guide-title">
+        <p class="m-0 text-[9px] font-extrabold uppercase tracking-[.15em] text-[#72856e]">A thoughtful season</p>
+        <h2 class="mb-[9px] mt-3 max-w-[270px] text-[23px] font-extrabold leading-[1.15] tracking-[-.045em] text-[#253c2c]" id="planner-guide-title">Keep the important details close.</h2>
+        <p class="m-0 text-[11px] leading-[1.65] text-[#758076]">A few notes now make it easier to follow each crop as the season unfolds.</p>
+        <ol class="my-6 grid list-none gap-[17px] p-0 md:grid-cols-3 md:gap-3 max-md:grid-cols-3 max-sm:grid-cols-1 max-sm:gap-[13px]">
+          <li class="grid grid-cols-[27px_minmax(0,1fr)] items-start gap-[11px] max-md:gap-2">
+            <span class="grid size-[27px] place-items-center rounded-full border border-[#dce7d7] bg-white text-[10px] font-extrabold text-[#4a704b]">1</span>
+            <div><strong class="mb-[3px] mt-px block text-[11px] text-[#35493a]">Choose your crop</strong><p class="m-0 text-[10px] leading-[1.55] text-[#7c877d]">Name the crop and variety you want to track.</p></div>
+          </li>
+          <li class="grid grid-cols-[27px_minmax(0,1fr)] items-start gap-[11px] max-md:gap-2">
+            <span class="grid size-[27px] place-items-center rounded-full border border-[#dce7d7] bg-white text-[10px] font-extrabold text-[#4a704b]">2</span>
+            <div><strong class="mb-[3px] mt-px block text-[11px] text-[#35493a]">Map the space</strong><p class="m-0 text-[10px] leading-[1.55] text-[#7c877d]">Record the area and unit you use on your farm.</p></div>
+          </li>
+          <li class="grid grid-cols-[27px_minmax(0,1fr)] items-start gap-[11px] max-md:gap-2">
+            <span class="grid size-[27px] place-items-center rounded-full border border-[#dce7d7] bg-white text-[10px] font-extrabold text-[#4a704b]">3</span>
+            <div><strong class="mb-[3px] mt-px block text-[11px] text-[#35493a]">Mark key dates</strong><p class="m-0 text-[10px] leading-[1.55] text-[#7c877d]">Add planting and expected harvest dates when known.</p></div>
+          </li>
+        </ol>
+        <div class="flex items-start gap-[9px] rounded-[11px] border border-[#e4e9dc] bg-white/70 p-3">
+          <span class="grid size-[17px] shrink-0 place-items-center rounded-full bg-[#e9f0e2] font-serif text-[11px] font-extrabold text-[#50724d]" aria-hidden="true">i</span>
+          <p class="m-0 text-[9px] leading-[1.6] text-[#718071]">Dates are planning estimates. Adjust them for your crop, local climate, and field conditions.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="mt-[42px] max-sm:mt-[33px]" aria-labelledby="crop-plans-heading">
+      <div class="flex items-end justify-between gap-[18px] max-sm:items-start">
+        <div>
+          <p class="mb-[7px] mt-0 text-[9px] font-extrabold uppercase tracking-[.15em] text-[#839080]">Your season at a glance</p>
+          <h2 class="m-0 text-[25px] font-extrabold tracking-[-.035em] text-farm-ink max-sm:text-[22px]" id="crop-plans-heading">Your crop plans</h2>
+          <p class="mb-0 mt-[7px] text-[11px] leading-[1.6] text-[#78837a]">Review what's planned and keep each crop moving through its growing stage.</p>
+        </div>
+        <span class="shrink-0 rounded-full border border-[#e0e8dc] bg-white px-[11px] py-[7px] text-[10px] font-extrabold text-[#536b53] max-sm:px-2 max-sm:py-1.5 max-sm:text-[9px]" data-plan-count>0 plans</span>
+      </div>
+      <div class="mb-[14px] mt-[19px] flex items-center justify-between gap-3 max-sm:items-stretch max-sm:flex-col">
+        <label class="flex h-10 w-full max-w-[360px] items-center gap-[9px] rounded-[9px] border border-[#e0e6dd] bg-white px-[11px] transition focus-within:border-[#83a17c] focus-within:ring-2 focus-within:ring-[#47784f]/10 max-sm:max-w-none" for="crop-search">
+          <svg class="size-4 shrink-0 text-[#879287]" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input class="h-full w-full min-w-0 border-0 bg-transparent text-xs text-[#28372d] outline-none placeholder:text-[#a0a9a0]" id="crop-search" type="search" placeholder="Search crops or varieties">
+        </label>
+        <label class="flex items-center gap-[9px] text-[10px] font-bold text-[#758076] max-sm:justify-between" for="crop-status-filter">
+          <span>Stage</span>
+          <select class="h-10 min-w-[130px] rounded-[9px] border border-[#e0e6dd] bg-white px-[10px] text-[10px] text-[#28372d] outline-none focus:border-[#83a17c] focus:ring-2 focus:ring-[#47784f]/10 max-sm:flex-1" id="crop-status-filter">
+            <option value="all">All stages</option><option value="planned">Planned</option><option value="planted">Planted</option><option value="growing">Growing</option><option value="harvested">Harvested</option><option value="failed">Needs attention</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid grid-cols-2 gap-[13px] max-sm:grid-cols-1" data-crop-list aria-live="polite" aria-relevant="additions text"></div>
+    </section>
   </main>
-  <script src="js/script.js"></script><script src="js/crop-planner.js"></script>
+
+  <script src="js/script.js"></script>
+  <script src="js/crop-planner.js"></script>
 </body>
 </html>

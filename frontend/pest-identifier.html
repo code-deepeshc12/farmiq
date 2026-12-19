@@ -33,63 +33,38 @@
     </script>
 
     <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/dashboard.css">
 </head>
 
 <body class="min-h-screen bg-farm-cream text-slate-800">
 
     <!-- Header -->
-    <header class="relative z-50 bg-farm-deep text-white shadow-md">
-        <div class="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
-
-            <a href="index.html" class="flex shrink-0 items-center gap-2.5" aria-label="Farmiq home">
-                <span
-                    class="flex h-11 w-11 items-center justify-center rounded-2xl bg-farm-forest text-farm-wheat shadow-sm">
-                    <i data-lucide="sprout" class="h-6 w-6" aria-hidden="true"></i>
-                </span>
-
-                <span class="text-2xl font-black tracking-tight text-white">
-                    Farmiq<span class="text-farm-wheat">.</span>
-                </span>
-            </a>
-
-            <button id="mobileMenuButton" type="button"
-                class="rounded-lg border border-white/20 p-2 text-white hover:bg-white/10 md:hidden"
-                aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainMenu">
-
-                <span class="text-sm font-semibold">Menu</span>
-            </button>
-
-            <nav id="mainMenu"
-                class="absolute left-0 right-0 top-full hidden flex-col items-center gap-4 bg-farm-deep px-5 py-5 shadow-lg md:static md:flex md:flex-1 md:flex-row md:justify-center md:gap-6 md:bg-transparent md:p-0 md:shadow-none">
-
-                <a href="dashboard.html" class="font-semibold text-white/80 transition hover:text-farm-wheat">
-                    Dashboard
-                </a>
-
-                <a href="plant-doctor.html" class="font-semibold text-white/80 transition hover:text-farm-wheat">
-                    Plant Doctor
-                </a>
-
-                <a href="pest-identifier.html" aria-current="page" class="font-bold text-farm-wheat">
-                    Pest Identifier
-                </a>
-
-                <a href="crop-planner.html" class="font-semibold text-white/80 transition hover:text-farm-wheat">
-                    Crop Planner
-                </a>
-
-                <a href="farm-tasks.html" class="font-semibold text-white/80 transition hover:text-farm-wheat">
-                    Farm Tasks
-                </a>
-
-                <a href="login.html"
-                    class="rounded-lg bg-farm-wheat px-4 py-2 font-bold text-farm-deep transition hover:bg-yellow-300 md:absolute md:right-5">
-                    Log Out
-                </a>
-            </nav>
-
-        </div>
-    </header>
+    <header class="dashboard-header">
+  <div class="dashboard-header-inner">
+    <a class="dashboard-brand" href="dashboard.html" aria-label="Farmiq dashboard">
+      <span class="dashboard-brand-mark">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg>
+</span>
+      <span>
+        <span class="dashboard-brand-name">Farmiq<span>.</span></span>
+        <span class="dashboard-brand-caption">Rooted in nature</span>
+      </span>
+    </a>
+    <nav class="dashboard-nav" id="dashboard-navigation" data-nav-links aria-label="Main navigation">
+      <a href="dashboard.html">Overview</a>
+      <a href="crop-planner.html">Crop planner</a>
+      <a href="farm-tasks.html">Farm tasks</a>
+      <a href="plant-doctor.html">Plant doctor</a>
+    </nav>
+    <div class="dashboard-account">
+      <span class="dashboard-account-avatar" aria-hidden="true">F</span>
+      <button class="dashboard-signout" type="button" data-sign-out>Sign out</button>
+    </div>
+    <button class="dashboard-menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="dashboard-navigation" aria-label="Toggle navigation">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+    </button>
+  </div>
+</header>
 
 
     <!-- Main Content -->
@@ -378,133 +353,8 @@
     </main>
 
 
-    <!-- Footer -->
-    <footer class="mt-8 bg-[#173625] text-white">
-
-        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
-
-            <!-- Brand -->
-            <div>
-                <a href="index.html" spellcheck="false"
-                    class="inline-flex items-center gap-2 text-2xl font-black text-white"><i data-lucide="sprout"
-                        class="h-7 w-7 text-farm-wheat"></i>Farmiq<span class="text-farm-clay">.</span></a>
-
-                <p class="mt-3 max-w-xs text-sm leading-6 text-gray-200">
-                    Simple, practical tools for healthier crops and smarter,
-                    more sustainable farming.
-                </p>
-            </div>
-
-            <!-- Quick Links -->
-            <div>
-                <h3 class="mb-3 font-bold text-[#e8c77a]">
-                    Quick Links
-                </h3>
-
-                <ul class="space-y-2 text-sm text-gray-200">
-                    <li>
-                        <a href="dashboard.html" class="hover:text-white hover:underline">
-                            Dashboard
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="crop-planner.html" class="hover:text-white hover:underline">
-                            Crop Planner
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="farm-tasks.html" class="hover:text-white hover:underline">
-                            Farm Tasks
-                        </a>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Farming Tools -->
-            <div>
-                <h3 class="mb-3 font-bold text-[#e8c77a]">
-                    Farming Tools
-                </h3>
-
-                <ul class="space-y-2 text-sm text-gray-200">
-                    <li>
-                        <a href="pest-identifier.html" class="hover:text-white hover:underline">
-                            Pest Identifier
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="soil-health.html" class="hover:text-white hover:underline">
-                            Soil Health
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="compost-calculator.html" class="hover:text-white hover:underline">
-                            Compost Calculator
-                        </a>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Purpose -->
-            <div>
-                <h3 class="mb-3 font-bold text-[#e8c77a]">
-                    Our Purpose
-                </h3>
-
-                <p class="text-sm leading-6 text-gray-200">
-                    Helping farmers make informed decisions with accessible
-                    farming guidance and digital tools.
-                </p>
-
-                <a href="index.html"
-                    class="mt-4 inline-block rounded-lg bg-[#e8c77a] px-4 py-2 text-sm font-bold text-[#173625] hover:bg-yellow-300">
-                    Explore Farmiq
-                </a>
-            </div>
-
-        </div>
-
-        <!-- Copyright -->
-        <div class="border-t border-white/20 px-5 py-4">
-
-            <p class="text-center text-xs leading-5 text-gray-300">
-                © <span id="currentYear"></span> Farmiq. All rights reserved.
-            </p>
-
-        </div>
-
-    </footer>
-
-
     <!-- JavaScript -->
     <script>
-        // Mobile navigation menu
-        const mobileMenuButton = document.getElementById('mobileMenuButton');
-        const mainMenu = document.getElementById('mainMenu');
-
-        mobileMenuButton.addEventListener('click', function () {
-            const isHidden = mainMenu.classList.contains('hidden');
-
-            mainMenu.classList.toggle('hidden');
-            mainMenu.classList.toggle('flex');
-
-            mobileMenuButton.setAttribute('aria-expanded', String(isHidden));
-            mobileMenuButton.setAttribute(
-                'aria-label',
-                isHidden ? 'Close navigation menu' : 'Open navigation menu'
-            );
-        });
-
-
-        // Display the current year automatically
-        document.getElementById('currentYear').textContent =
-            new Date().getFullYear();
-
-
         // Form and image elements
         const pestForm = document.getElementById('pestForm');
         const cropNameInput = document.getElementById('cropName');
