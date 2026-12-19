@@ -32,6 +32,8 @@ Returns server status.
 |---|---|---|
 | POST | `/api/auth/register` | Create an account |
 | POST | `/api/auth/login` | Log in with email or phone |
+| GET | `/api/auth/google/config` | Return whether Google sign-in is configured |
+| POST | `/api/auth/google` | Verify a Google Identity Services ID token and sign in |
 | GET | `/api/auth/me` | Get the authenticated user |
 | PUT | `/api/auth/profile` | Update profile |
 | PUT | `/api/auth/password` | Change password |
@@ -51,6 +53,8 @@ Returns server status.
 ```
 
 Roles: `farmer`, `student`, `gardener`, `other`.
+
+Google sign-in accepts `{ "credential": "<Google ID token>" }` at `POST /api/auth/google`. The server verifies the token audience against `GOOGLE_CLIENT_ID`. First-time Google accounts are created without a phone number or password; a later verified Google sign-in can link to an existing account with the same email.
 
 ### Login
 

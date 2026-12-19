@@ -1,4 +1,27 @@
 const mongoose = require("mongoose");
+const User = require("../models/User");
+
+async function ensureUserIndexes() {
+  let indexes = [];
+  try {
+    indexes = await User.collection.indexes();
+  } catch (error) {
+    if (error.code !== 26 && error.codeName !== "NamespaceNotFound") {
+      throw error;
+    }
+  }
+
+  const phoneIndex = indexes.find((index) => index.key?.phone === 1);
+  if (phoneIndex && (!phoneIndex.unique || !phoneIndex.sparse)) {
+    await User.collection.dropIndex(phoneIndex.name);
+  }
+
+  await Promise.all([
+    User.collection.createIndex({ email: 1 }, { unique: true }),
+    User.collection.createIndex({ phone: 1 }, { unique: true, sparse: true }),
+    User.collection.createIndex({ googleId: 1 }, { unique: true, sparse: true }),
+  ]);
+}
 
 async function connectDB() {
   const mongoURI =
@@ -14,6 +37,7 @@ async function connectDB() {
     serverSelectionTimeoutMS: 5000,
     socketTimeoutMS: 45000,
   });
+  await ensureUserIndexes();
 
   console.log(`MongoDB connected: ${mongoose.connection.host}`);
   return mongoose.connection;

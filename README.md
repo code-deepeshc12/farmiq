@@ -60,6 +60,7 @@ Copy `.env.example` to `.env` and configure:
 | `WEATHER_API_URL` | Optional | Weather API URL |
 | `GEMINI_API_KEY` | Optional | Gemini API key |
 | `GEMINI_MODEL` | Optional | Gemini model name |
+| `GOOGLE_CLIENT_ID` | Optional | Google OAuth web client ID; required for Google sign-in |
 
 Generate a JWT secret:
 
@@ -83,6 +84,8 @@ Main route groups:
 - `/api/ai`
 
 Use `Authorization: Bearer <token>` for protected routes.
+
+Google sign-in requires a Web application OAuth client ID from Google Cloud Console. Set it in `backend/.env` as `GOOGLE_CLIENT_ID` and add the origin you use to access Farmiq (for example `http://localhost:5000`) to the OAuth client's authorized JavaScript origins. Google sign-in remains unavailable until this is configured; email/password registration and login work independently.
 
 ## Development
 

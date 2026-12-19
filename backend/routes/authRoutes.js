@@ -2,6 +2,8 @@ const express = require("express");
 const {
   register,
   login,
+  getGoogleConfig,
+  googleLogin,
   getMe,
   updateProfile,
   changePassword,
@@ -12,6 +14,8 @@ const router = express.Router();
 
 router.post("/register", register);
 router.post("/login", login);
+router.get("/google/config", getGoogleConfig);
+router.post("/google", googleLogin);
 router.get("/me", protect, getMe);
 router.put("/profile", protect, updateProfile);
 router.put("/password", protect, changePassword);

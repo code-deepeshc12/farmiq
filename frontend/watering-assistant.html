@@ -1,12 +1,227 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Watering Assistant | Farmiq</title><script src="https://cdn.tailwindcss.com"></script></head>
-<body class="min-h-screen bg-[#fbf7ed] text-stone-800">
-  <header class="bg-[#173625] text-white"><nav class="mx-auto flex max-w-7xl justify-between px-5 py-4"><a href="dashboard.html" class="text-2xl font-black">Farmiq<span class="text-[#e8c77a]">.</span></a><a href="dashboard.html" class="font-bold">Dashboard</a></nav></header>
-  <main class="mx-auto max-w-4xl px-5 py-10"><h1 class="text-4xl font-black text-[#173625]">Watering Assistant</h1>
-    <form class="mt-8 grid gap-5 rounded-2xl bg-white p-6 shadow"><label class="font-bold">Temperature (°C)<input name="temperature" type="number" required></label><label class="font-bold">Recent rainfall (mm)<input name="rainfall" type="number" min="0" required></label><label class="font-bold">Soil type<select name="soilType"><option value="loam">Loam</option><option value="sandy">Sandy</option><option value="clay">Clay</option></select></label><button class="rounded-xl bg-[#244b35] px-5 py-3 font-bold text-white" type="submit">Estimate watering</button></form>
-    <div data-result class="mt-5 hidden rounded-xl border bg-white p-5"></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173625">
+  <meta name="description" content="Estimate a practical starting point for crop watering from temperature, rainfall, soil type, and plant count.">
+  <title>Watering Assistant | Farmiq</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            farm: {
+              forest: "#244b35",
+              deep: "#173625",
+              leaf: "#47784f",
+              cream: "#fbf7ed",
+              wheat: "#e8c77a",
+              clay: "#a85f3b"
+            }
+          },
+          boxShadow: {
+            card: "0 22px 65px rgba(23, 54, 37, .09)",
+            soft: "0 12px 35px rgba(36, 75, 53, .07)"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-[#f7f6ef] text-stone-800 antialiased">
+  <header class="relative z-10 border-b border-white/10 bg-farm-deep text-white">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-8" aria-label="Main navigation">
+      <a href="dashboard.html" class="inline-flex items-center gap-3" aria-label="Farmiq dashboard">
+        <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-farm-wheat">
+          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20v-8"></path><path d="M12 14c-4.5 0-7-2.5-7-7 4.5 0 7 2.5 7 7Z"></path><path d="M12 11c0-4 2.2-6 6.5-6-.1 4.2-2.2 6.5-6.5 6Z"></path>
+          </svg>
+        </span>
+        <span class="text-2xl font-black tracking-tight">Farmiq<span class="text-farm-wheat">.</span></span>
+      </a>
+      <a href="dashboard.html" class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/20 px-3 py-2.5 text-sm font-bold text-white transition hover:border-white/40 hover:bg-white/10 sm:px-4">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+        <span class="hidden sm:inline">Dashboard</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="relative isolate overflow-hidden">
+    <div class="pointer-events-none absolute -right-36 -top-32 -z-10 h-96 w-96 rounded-full bg-emerald-100/70 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-40 top-[28rem] -z-10 h-96 w-96 rounded-full bg-amber-100/60 blur-3xl" aria-hidden="true"></div>
+
+    <div class="mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
+      <section class="grid items-center gap-8 rounded-[2rem] bg-gradient-to-br from-farm-deep via-farm-forest to-[#386849] px-6 py-8 text-white shadow-card sm:px-10 sm:py-11 lg:grid-cols-[1.3fr_.7fr] lg:px-14">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-extrabold uppercase tracking-[.16em] text-farm-wheat">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-7-13-7-13S5 11 5 15a7 7 0 0 0 7 7Z"></path><path d="M9 16a3 3 0 0 0 3 3"></path></svg>
+            Watering assistant
+          </span>
+          <h1 class="mt-5 max-w-2xl text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-[3.4rem]">Water with care.<br><span class="text-farm-wheat">Grow with confidence.</span></h1>
+          <p class="mt-5 max-w-2xl text-base leading-7 text-green-50/85 sm:text-lg sm:leading-8">Get a simple watering estimate using your local conditions. It’s a helpful starting point—not a replacement for checking the soil and your crop.</p>
+        </div>
+        <div class="relative mx-auto flex h-48 w-48 items-center justify-center sm:h-56 sm:w-56" aria-hidden="true">
+          <div class="absolute inset-2 rounded-full border border-white/15"></div>
+          <div class="absolute inset-7 rounded-full border border-white/15"></div>
+          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-white/15 to-white/0"></div>
+          <svg viewBox="0 0 120 140" class="relative h-36 w-32 drop-shadow-2xl sm:h-44 sm:w-40" fill="none">
+            <path d="M60 7C60 7 20 57 20 88a40 40 0 0 0 80 0C100 57 60 7 60 7Z" fill="#BDE8D2"></path>
+            <path d="M42 93c0 12 8 21 20 23" stroke="#47784F" stroke-width="7" stroke-linecap="round"></path>
+            <path d="M74 63c0 0 17 2 22 17-17 1-25-6-25-15" fill="#47784F"></path>
+            <path d="M71 80c-1-12 5-20 14-24" stroke="#244B35" stroke-width="3" stroke-linecap="round"></path>
+          </svg>
+          <span class="absolute right-0 top-7 rounded-full bg-farm-wheat px-3 py-1.5 text-xs font-black text-farm-deep shadow-lg">Use less, grow well</span>
+        </div>
+      </section>
+
+      <div class="mt-8 grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,.65fr)]">
+        <section class="min-w-0 rounded-[1.75rem] border border-stone-200/80 bg-white p-5 shadow-card sm:p-8" aria-labelledby="estimate-heading">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-[.17em] text-farm-clay">Your field conditions</p>
+              <h2 id="estimate-heading" class="mt-2 text-2xl font-black tracking-tight text-farm-deep sm:text-3xl">Build your estimate</h2>
+              <p class="mt-2 max-w-xl text-sm leading-6 text-stone-600">A few local details help make the estimate more useful.</p>
+            </div>
+            <span class="inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-farm-leaf">
+              <span class="h-2 w-2 rounded-full bg-farm-leaf"></span> Metric units
+            </span>
+          </div>
+
+          <form id="watering-form" class="mt-7" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <label class="block">
+                <span class="mb-2 flex items-center gap-2 text-sm font-extrabold text-stone-700">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"></path></svg>
+                  </span>
+                  Air temperature
+                </span>
+                <span class="relative block min-w-0">
+                  <input name="temperature" type="number" min="-20" max="60" step="0.1" required placeholder="e.g. 26" class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 pr-14 text-base font-semibold text-stone-800 outline-none transition placeholder:font-normal placeholder:text-stone-400 hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+                  <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-bold text-stone-400">°C</span>
+                </span>
+                <span class="mt-1.5 block text-xs text-stone-500">Current daytime temperature</span>
+              </label>
+
+              <label class="block">
+                <span class="mb-2 flex items-center gap-2 text-sm font-extrabold text-stone-700">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 text-sky-700">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16.2A4.5 4.5 0 0 0 18.5 7h-1.1A7 7 0 1 0 4 15.3"></path><path d="M8 16v4m4-4v4m4-4v4"></path></svg>
+                  </span>
+                  Recent rainfall
+                </span>
+                <span class="relative block min-w-0">
+                  <input name="rainfall" type="number" min="0" max="500" step="0.1" required placeholder="e.g. 4" class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 pr-14 text-base font-semibold text-stone-800 outline-none transition placeholder:font-normal placeholder:text-stone-400 hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+                  <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-bold text-stone-400">mm</span>
+                </span>
+                <span class="mt-1.5 block text-xs text-stone-500">Rainfall over the last day</span>
+              </label>
+
+              <label class="block">
+                <span class="mb-2 flex items-center gap-2 text-sm font-extrabold text-stone-700">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-orange-800">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 16h14M7 12h10M9 8h6"></path><path d="M12 4v16"></path></svg>
+                  </span>
+                  Soil type
+                </span>
+                <select name="soilType" class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 text-base font-semibold text-stone-800 outline-none transition hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+                  <option value="loam">Loam — balanced</option>
+                  <option value="sandy">Sandy — drains quickly</option>
+                  <option value="clay">Clay — holds water</option>
+                </select>
+                <span class="mt-1.5 block text-xs text-stone-500">Choose the soil in your growing area</span>
+              </label>
+
+              <label class="block">
+                <span class="mb-2 flex items-center gap-2 text-sm font-extrabold text-stone-700">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-farm-leaf">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"></path><path d="M12 15c-4.5 0-7-2.5-7-7 4.5 0 7 2.5 7 7Z"></path><path d="M12 12c0-4 2.2-6 6.5-6-.1 4.2-2.2 6.5-6.5 6Z"></path></svg>
+                  </span>
+                  Number of plants
+                </span>
+                <input name="plants" type="number" min="1" max="100000" step="1" value="1" required class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 text-base font-semibold text-stone-800 outline-none transition hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+                <span class="mt-1.5 block text-xs text-stone-500">Used to estimate water for the whole planting</span>
+              </label>
+            </div>
+
+            <div class="mt-7 flex flex-col gap-3 border-t border-stone-100 pt-6 sm:flex-row sm:items-center">
+              <button type="submit" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-farm-forest px-6 py-3.5 font-extrabold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-farm-deep hover:shadow-md focus:outline-none focus:ring-4 focus:ring-emerald-200">
+                Estimate watering
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+              </button>
+              <p class="text-xs leading-5 text-stone-500">The result is a starting point. Always check soil moisture before watering.</p>
+            </div>
+          </form>
+
+          <section id="watering-result" data-result class="mt-6 hidden overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white" aria-live="polite" aria-labelledby="result-heading">
+            <div class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-[.16em] text-farm-leaf">Estimated starting point</p>
+                <h2 id="result-heading" class="mt-1 text-xl font-black text-farm-deep">Your watering estimate</h2>
+                <p id="water-advice" class="mt-2 max-w-xl text-sm leading-6 text-stone-600"></p>
+              </div>
+              <div class="flex shrink-0 items-center gap-3 rounded-xl bg-white px-4 py-3 shadow-soft">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
+                  <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-7-13-7-13S5 11 5 15a7 7 0 0 0 7 7Z"></path></svg>
+                </span>
+                <div><p class="text-xs font-bold text-stone-500">For all plants</p><p class="text-2xl font-black text-farm-deep"><span id="water-total">—</span><span class="ml-1 text-sm font-bold text-stone-500">L</span></p></div>
+              </div>
+            </div>
+            <div class="grid border-t border-emerald-100 bg-white/70 sm:grid-cols-2">
+              <div class="px-5 py-4 sm:px-6"><p class="text-xs font-bold uppercase tracking-wide text-stone-500">Per plant</p><p class="mt-1 text-lg font-extrabold text-farm-deep"><span id="water-per-plant">—</span> L</p></div>
+              <div class="border-t border-emerald-100 px-5 py-4 sm:border-l sm:border-t-0 sm:px-6"><p class="text-xs font-bold uppercase tracking-wide text-stone-500">Plant count</p><p class="mt-1 text-lg font-extrabold text-farm-deep"><span id="plant-count">—</span></p></div>
+            </div>
+          </section>
+        </section>
+
+        <aside class="min-w-0 space-y-5">
+          <section class="rounded-[1.75rem] border border-stone-200/80 bg-white p-6 shadow-soft sm:p-7">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-7-13-7-13S5 11 5 15a7 7 0 0 0 7 7Z"></path><path d="M9 16a3 3 0 0 0 3 3"></path></svg>
+            </span>
+            <h2 class="mt-4 text-xl font-black text-farm-deep">A better watering routine</h2>
+            <ul class="mt-5 space-y-4">
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-black text-farm-forest">1</span>
+                <p class="text-sm leading-6 text-stone-600"><strong class="text-stone-800">Check the root zone.</strong> Feel the soil a few centimetres below the surface before watering.</p>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-black text-farm-forest">2</span>
+                <p class="text-sm leading-6 text-stone-600"><strong class="text-stone-800">Water early.</strong> Morning watering reduces evaporation and gives leaves time to dry.</p>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-black text-farm-forest">3</span>
+                <p class="text-sm leading-6 text-stone-600"><strong class="text-stone-800">Watch drainage.</strong> Adjust for crop stage, mulch, wind, and how quickly your soil drains.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="rounded-[1.75rem] border border-amber-200/80 bg-[#fffaf0] p-6 sm:p-7">
+            <div class="flex items-start gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01"></path><circle cx="12" cy="12" r="10"></circle></svg>
+              </span>
+              <div>
+                <h2 class="font-extrabold text-farm-deep">Keep in mind</h2>
+                <p class="mt-2 text-sm leading-6 text-stone-600">This estimate uses a simple rule of thumb. Water needs vary by crop, plant age, soil depth, and local conditions.</p>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
   </main>
-  <script src="js/script.js"></script><script src="js/watering-assistant.js"></script>
+
+  <footer class="border-t border-stone-200 bg-white/70">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-5 text-center text-xs text-stone-500 sm:flex-row sm:px-8">
+      <p>© <span data-current-year>2026</span> Farmiq. All rights reserved.</p>
+      <p>Grow thoughtfully. Water wisely.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/watering-assistant.js"></script>
 </body>
 </html>

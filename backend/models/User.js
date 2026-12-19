@@ -17,33 +17,28 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
-    phone: { type: String, required: [true, "Phone number is required"], unique: true, trim: true },
+    phone: { type: String, trim: true, sparse: true, unique: true },
+    googleId: { type: String, sparse: true, unique: true },
     role: {
       type: String,
       enum: ["farmer", "student", "gardener", "other"],
       default: "farmer",
     },
-    password: {
-      type: String,
-      required: [true, "Password is required"],
-      minlength: 8,
-      select: false,
-    },
+    password: { type: String, minlength: 8, select: false },
   },
   { timestamps: true }
 );
 
-userSchema.pre("save", async function hashPassword(next) {
-  if (!this.isModified("password")) return next();
+userSchema.set("autoIndex", false);
+
+userSchema.pre("save", async function hashPassword() {
+  if (!this.isModified("password") || !this.password) return;
   this.password = await bcrypt.hash(this.password, 12);
-  next();
 });
 
 userSchema.methods.comparePassword = function comparePassword(candidate) {
+  if (!this.password) return Promise.resolve(false);
   return bcrypt.compare(candidate, this.password);
 };
-
-userSchema.index({ email: 1 }, { unique: true });
-userSchema.index({ phone: 1 }, { unique: true });
 
 module.exports = mongoose.models.User || mongoose.model("User", userSchema);

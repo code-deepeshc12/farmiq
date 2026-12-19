@@ -1,4 +1,5 @@
 const jwt = require("jsonwebtoken");
+const { OAuth2Client } = require("google-auth-library");
 const User = require("../models/User");
 const { ApiError, asyncHandler } = require("../utils/errorHandler");
 const {
@@ -7,6 +8,8 @@ const {
   isValidNepaliPhone,
   validateRegistration,
 } = require("../utils/validators");
+
+const googleClient = new OAuth2Client();
 
 function signToken(user) {
   return jwt.sign(
@@ -75,6 +78,67 @@ const login = asyncHandler(async (req, res) => {
   res.status(200).json({
     success: true,
     message: "Logged in successfully",
+    token: signToken(user),
+    data: publicUser(user),
+  });
+});
+
+const getGoogleConfig = asyncHandler(async (_req, res) => {
+  res.status(200).json({
+    success: true,
+    enabled: Boolean(process.env.GOOGLE_CLIENT_ID),
+    clientId: process.env.GOOGLE_CLIENT_ID || null,
+  });
+});
+
+const googleLogin = asyncHandler(async (req, res) => {
+  const { credential } = req.body;
+  const clientId = process.env.GOOGLE_CLIENT_ID;
+
+  if (!clientId) {
+    throw new ApiError(503, "Google sign-in is not configured on this server");
+  }
+  if (!credential) {
+    throw new ApiError(400, "Google credential is required");
+  }
+
+  let ticket;
+  try {
+    ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: clientId,
+    });
+  } catch (_error) {
+    throw new ApiError(401, "Google credential is invalid or expired");
+  }
+  const googleProfile = ticket.getPayload();
+
+  if (!googleProfile?.sub || !googleProfile.email || !googleProfile.email_verified) {
+    throw new ApiError(401, "Google account could not be verified");
+  }
+
+  const email = googleProfile.email.trim().toLowerCase();
+  let user = await User.findOne({
+    $or: [{ googleId: googleProfile.sub }, { email }],
+  });
+
+  if (user) {
+    if (!user.googleId) {
+      user.googleId = googleProfile.sub;
+      await user.save();
+    }
+  } else {
+    user = await User.create({
+      fullName: googleProfile.name || email.split("@")[0],
+      email,
+      googleId: googleProfile.sub,
+      role: "farmer",
+    });
+  }
+
+  res.status(200).json({
+    success: true,
+    message: "Signed in with Google",
     token: signToken(user),
     data: publicUser(user),
   });
@@ -149,6 +213,8 @@ const changePassword = asyncHandler(async (req, res) => {
 module.exports = {
   register,
   login,
+  getGoogleConfig,
+  googleLogin,
   getMe,
   updateProfile,
   changePassword,
