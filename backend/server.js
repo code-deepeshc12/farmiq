@@ -145,6 +145,17 @@ async function startServer() {
       );
     });
 
+    server.on("error", (error) => {
+      if (error.code === "EADDRINUSE") {
+        console.error(
+          `[server] Port ${PORT} is already in use. Stop the other process or set a different PORT in backend/.env.`
+        );
+      } else {
+        console.error(`[server] Server error: ${error.message}`);
+      }
+      process.exitCode = 1;
+    });
+
     return server;
   } catch (error) {
     console.error(
