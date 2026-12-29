@@ -14,6 +14,37 @@ const NODE_ENV = process.env.NODE_ENV || "development";
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
 
+app.use((_req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  next();
+});
+
+function createRateLimiter({ windowMs, max }) {
+  const hits = new Map();
+  return (req, res, next) => {
+    const now = Date.now();
+    const key = req.ip || "unknown";
+    const entry = hits.get(key);
+    if (!entry || now > entry.resetAt) {
+      hits.set(key, { count: 1, resetAt: now + windowMs });
+      return next();
+    }
+    entry.count += 1;
+    if (entry.count > max) {
+      return res.status(429).json({
+        success: false,
+        message: "Too many requests. Please wait a moment and try again.",
+      });
+    }
+    return next();
+  };
+}
+
+app.use("/api/auth", createRateLimiter({ windowMs: 15 * 60 * 1000, max: 60 }));
+app.use("/api/ai", createRateLimiter({ windowMs: 5 * 60 * 1000, max: 40 }));
+
 app.use(
   cors({
     origin: process.env.CLIENT_URL

@@ -147,10 +147,11 @@
             </div>
 
             <div class="mt-7 flex flex-col gap-3 border-t border-stone-100 pt-6 sm:flex-row sm:items-center">
-              <button type="submit" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-farm-forest px-6 py-3.5 font-extrabold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-farm-deep hover:shadow-md focus:outline-none focus:ring-4 focus:ring-emerald-200">
+              <button type="submit" id="harvest-submit-btn" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-farm-forest px-6 py-3.5 font-extrabold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-farm-deep hover:shadow-md focus:outline-none focus:ring-4 focus:ring-emerald-200">
                 Save harvest
                 <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
               </button>
+              <button type="button" id="harvest-cancel-edit" class="hidden min-h-12 rounded-xl border border-stone-200 bg-white px-5 py-3 text-sm font-bold text-stone-700 hover:bg-stone-50">Cancel edit</button>
               <p class="text-xs leading-5 text-stone-500">Saved to your Farmiq account when signed in, with offline browser backup.</p>
             </div>
           </form>
@@ -165,7 +166,17 @@
               </div>
               <span id="harvest-count" class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-farm-forest">0 entries</span>
             </div>
-            <div data-harvest-list class="mt-5 space-y-3"></div>
+            <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
+              <input id="harvest-search" type="search" placeholder="Filter by crop..." aria-label="Filter harvests by crop" class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-3.5 py-2 text-xs font-semibold text-stone-800 outline-none focus:border-farm-leaf focus:bg-white">
+              <select id="harvest-quality-filter" aria-label="Filter harvests by quality" class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-3.5 py-2 text-xs font-semibold text-stone-800 outline-none focus:border-farm-leaf focus:bg-white">
+                <option value="">All qualities</option>
+                <option value="excellent">Excellent</option>
+                <option value="good">Good</option>
+                <option value="average">Average</option>
+                <option value="poor">Poor</option>
+              </select>
+            </div>
+            <div data-harvest-list class="mt-4 space-y-3"></div>
           </section>
 
           <section class="rounded-[1.75rem] border border-amber-200/80 bg-[#fffaf0] p-6 sm:p-7">

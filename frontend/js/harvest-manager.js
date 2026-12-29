@@ -1,6 +1,13 @@
 const form = document.querySelector("form");
 const list = document.querySelector("[data-harvest-list]");
 const countBadge = document.getElementById("harvest-count");
+const searchInput = document.getElementById("harvest-search");
+const qualityFilter = document.getElementById("harvest-quality-filter");
+const submitBtn = document.getElementById("harvest-submit-btn");
+const cancelEditBtn = document.getElementById("harvest-cancel-edit");
+
+let allRecords = [];
+let editingId = null;
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -26,13 +33,31 @@ function qualityBadgeClass(quality) {
   }
 }
 
+function resetEditState() {
+  editingId = null;
+  form?.reset();
+  if (submitBtn) submitBtn.textContent = "Save harvest";
+  cancelEditBtn?.classList.add("hidden");
+}
+
+function getFilteredRecords() {
+  const query = (searchInput?.value || "").trim().toLowerCase();
+  const quality = qualityFilter?.value || "";
+  return allRecords.filter((record) => {
+    const matchesQuery = !query || String(record.cropName || "").toLowerCase().includes(query);
+    const matchesQuality = !quality || (record.quality || "good") === quality;
+    return matchesQuery && matchesQuality;
+  });
+}
+
 async function loadHarvests() {
   try {
     const result = await window.Farmiq.api("/api/harvest");
-    render(result.data || []);
+    allRecords = result.data || [];
   } catch (_) {
-    render(JSON.parse(localStorage.getItem("farmiqHarvests") || "[]"));
+    allRecords = JSON.parse(localStorage.getItem("farmiqHarvests") || "[]");
   }
+  render(getFilteredRecords());
 }
 
 function render(records) {
@@ -44,14 +69,15 @@ function render(records) {
   if (!records.length) {
     list.innerHTML = `
       <div class="rounded-2xl border border-dashed border-stone-200 bg-stone-50/70 p-6 text-center">
-        <p class="text-sm font-bold text-stone-700">No harvest records yet.</p>
-        <p class="mt-1 text-xs text-stone-500">Log your first harvest using the form to start tracking yields.</p>
+        <p class="text-sm font-bold text-stone-700">No harvest records found.</p>
+        <p class="mt-1 text-xs text-stone-500">Log a harvest or adjust your filter to see entries.</p>
       </div>`;
     return;
   }
 
   list.innerHTML = records
     .map((record) => {
+      const id = record._id || record.id || "";
       const quality = record.quality || "good";
       const dateStr = record.harvestDate ? String(record.harvestDate).slice(0, 10) : "";
       const notesHtml = record.notes
@@ -68,10 +94,54 @@ function render(records) {
           </div>
           ${dateStr ? `<p class="mt-2 text-xs font-semibold text-stone-500">Harvested: ${escapeHtml(dateStr)}</p>` : ""}
           ${notesHtml}
+          <div class="mt-3 flex items-center gap-2 border-t border-stone-200/70 pt-2.5">
+            <button type="button" data-edit-harvest="${escapeHtml(id)}" class="rounded-lg px-2.5 py-1 text-xs font-bold text-farm-forest hover:bg-emerald-50">Edit</button>
+            <button type="button" data-delete-harvest="${escapeHtml(id)}" class="rounded-lg px-2.5 py-1 text-xs font-bold text-red-700 hover:bg-red-50">Delete</button>
+          </div>
         </article>`;
     })
     .join("");
 }
+
+list?.addEventListener("click", async (event) => {
+  const editBtn = event.target.closest("[data-edit-harvest]");
+  if (editBtn) {
+    const id = editBtn.getAttribute("data-edit-harvest");
+    const record = allRecords.find((r) => (r._id || r.id) === id);
+    if (!record || !form) return;
+    editingId = id;
+    form.elements.namedItem("cropName").value = record.cropName || "";
+    form.elements.namedItem("harvestDate").value = record.harvestDate ? String(record.harvestDate).slice(0, 10) : "";
+    form.elements.namedItem("quantity").value = record.quantity ?? "";
+    form.elements.namedItem("unit").value = record.unit || "kg";
+    form.elements.namedItem("quality").value = record.quality || "good";
+    form.elements.namedItem("notes").value = record.notes || "";
+    if (submitBtn) submitBtn.textContent = "Update harvest";
+    cancelEditBtn?.classList.remove("hidden");
+    form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return;
+  }
+
+  const deleteBtn = event.target.closest("[data-delete-harvest]");
+  if (deleteBtn) {
+    const id = deleteBtn.getAttribute("data-delete-harvest");
+    if (!id) return;
+    try {
+      await window.Farmiq.api(`/api/harvest/${encodeURIComponent(id)}`, { method: "DELETE" });
+    } catch (_) {
+      const local = JSON.parse(localStorage.getItem("farmiqHarvests") || "[]").filter(
+        (r) => (r._id || r.id) !== id
+      );
+      localStorage.setItem("farmiqHarvests", JSON.stringify(local));
+    }
+    if (editingId === id) resetEditState();
+    loadHarvests();
+  }
+});
+
+cancelEditBtn?.addEventListener("click", resetEditState);
+searchInput?.addEventListener("input", () => render(getFilteredRecords()));
+qualityFilter?.addEventListener("change", () => render(getFilteredRecords()));
 
 form?.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -79,14 +149,31 @@ form?.addEventListener("submit", async (event) => {
 
   const record = Object.fromEntries(new FormData(form).entries());
   record.quantity = Number(record.quantity);
+
   try {
-    await window.Farmiq.api("/api/harvest", { method: "POST", body: JSON.stringify(record) });
+    if (editingId) {
+      await window.Farmiq.api(`/api/harvest/${encodeURIComponent(editingId)}`, {
+        method: "PUT",
+        body: JSON.stringify(record),
+      });
+    } else {
+      await window.Farmiq.api("/api/harvest", {
+        method: "POST",
+        body: JSON.stringify(record),
+      });
+    }
   } catch (_) {
     const records = JSON.parse(localStorage.getItem("farmiqHarvests") || "[]");
-    records.unshift({ ...record, id: crypto.randomUUID() });
+    if (editingId) {
+      const idx = records.findIndex((r) => (r._id || r.id) === editingId);
+      if (idx !== -1) records[idx] = { ...records[idx], ...record };
+    } else {
+      records.unshift({ ...record, id: crypto.randomUUID() });
+    }
     localStorage.setItem("farmiqHarvests", JSON.stringify(records));
   }
-  form.reset();
+
+  resetEditState();
   loadHarvests();
 });
 

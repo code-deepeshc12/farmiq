@@ -60,6 +60,14 @@
 
     const response = await fetch(path, { ...options, headers });
     const data = await response.json().catch(() => ({ success: false, message: "Invalid server response" }));
+    if (response.status === 401 && token) {
+      ["farmiqToken", "farmiqUser", "firstName"].forEach((key) => {
+        localStorage.removeItem(key);
+        sessionStorage.removeItem(key);
+      });
+      window.location.assign("login.html");
+      throw new Error("Session expired. Please sign in again.");
+    }
     if (!response.ok) throw new Error(data.message || "Request failed");
     return data;
   };
