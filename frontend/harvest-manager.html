@@ -1,38 +1,187 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harvest Manager | Farmiq</title><script src="https://cdn.tailwindcss.com"></script>  <link rel="stylesheet" href="css/dashboard.css">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173625">
+  <meta name="description" content="Log harvest dates, quantities, crop quality, and field notes in one organized Farmiq record.">
+  <title>Harvest Manager | Farmiq</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            farm: {
+              forest: "#244b35",
+              deep: "#173625",
+              leaf: "#47784f",
+              cream: "#fbf7ed",
+              wheat: "#e8c77a",
+              clay: "#a85f3b"
+            }
+          },
+          boxShadow: {
+            card: "0 22px 65px rgba(23, 54, 37, .09)",
+            soft: "0 12px 35px rgba(36, 75, 53, .07)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/dashboard.css">
 </head>
-<body class="min-h-screen bg-[#fbf7ed] text-stone-800">
+<body class="min-h-screen bg-[#f7f6ef] text-stone-800 antialiased">
+  <a class="dashboard-skip-link" href="#main-content">Skip to harvest manager</a>
+
   <header class="dashboard-header">
-  <div class="dashboard-header-inner">
-    <a class="dashboard-brand" href="dashboard.html" aria-label="Farmiq dashboard">
-      <span class="dashboard-brand-mark">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg>
-</span>
-      <span>
-        <span class="dashboard-brand-name">Farmiq<span>.</span></span>
-        <span class="dashboard-brand-caption">Rooted in nature</span>
-      </span>
-    </a>
-    <nav class="dashboard-nav" id="dashboard-navigation" data-nav-links aria-label="Main navigation">
-      <a href="dashboard.html">Overview</a>
-      <a href="crop-planner.html">Crop planner</a>
-      <a href="farm-tasks.html">Farm tasks</a>
-      <a href="plant-doctor.html">Plant doctor</a>
-    </nav>
-    <div class="dashboard-account">
-      <span class="dashboard-account-avatar" aria-hidden="true">F</span>
-      <button class="dashboard-signout" type="button" data-sign-out>Sign out</button>
+    <div class="dashboard-header-inner">
+      <a class="dashboard-brand" href="dashboard.html" aria-label="Farmiq dashboard">
+        <span class="dashboard-brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg>
+        </span>
+        <span>
+          <span class="dashboard-brand-name">Farmiq<span>.</span></span>
+          <span class="dashboard-brand-caption">Rooted in nature</span>
+        </span>
+      </a>
+      <nav class="dashboard-nav" id="dashboard-navigation" data-nav-links aria-label="Main navigation">
+        <a href="dashboard.html">Overview</a>
+        <a href="crop-planner.html">Crop planner</a>
+        <a href="farm-tasks.html">Farm tasks</a>
+        <a href="plant-doctor.html">Plant doctor</a>
+      </nav>
+      <div class="dashboard-account">
+        <span class="dashboard-account-avatar" aria-hidden="true">U</span>
+        <button class="dashboard-signout" type="button" data-sign-out>Sign out</button>
+      </div>
+      <button class="dashboard-menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="dashboard-navigation" aria-label="Toggle navigation">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
     </div>
-    <button class="dashboard-menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="dashboard-navigation" aria-label="Toggle navigation">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
-    </button>
-  </div>
-</header>
-  <main class="mx-auto max-w-6xl px-5 py-10"><h1 class="text-4xl font-black text-[#173625]">Harvest Manager</h1>
-    <form class="mt-8 grid gap-4 rounded-2xl bg-white p-6 shadow md:grid-cols-2"><label class="font-bold">Crop name<input name="cropName" required></label><label class="font-bold">Harvest date<input name="harvestDate" type="date" required></label><label class="font-bold">Quantity<input name="quantity" type="number" min="0" step="0.01" required></label><label class="font-bold">Unit<select name="unit"><option>kg</option><option>ton</option><option>quintal</option><option>piece</option><option>crate</option><option>bag</option></select></label><label class="font-bold">Quality<select name="quality"><option>excellent</option><option selected>good</option><option>average</option><option>poor</option></select></label><label class="font-bold md:col-span-2">Notes<textarea name="notes" rows="3"></textarea></label><button class="rounded-xl bg-[#244b35] px-5 py-3 font-bold text-white md:col-span-2" type="submit">Save harvest</button></form>
-    <section class="mt-8"><h2 class="text-2xl font-black text-[#173625]">Harvest records</h2><div data-harvest-list class="mt-4 grid gap-4 md:grid-cols-2"></div></section>
+  </header>
+
+  <main id="main-content" class="relative isolate overflow-hidden">
+    <div class="pointer-events-none absolute -right-36 -top-32 -z-10 h-96 w-96 rounded-full bg-emerald-100/70 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-40 top-[28rem] -z-10 h-96 w-96 rounded-full bg-amber-100/60 blur-3xl" aria-hidden="true"></div>
+
+    <div class="mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
+      <section class="grid items-center gap-8 rounded-[2rem] bg-gradient-to-br from-farm-deep via-farm-forest to-[#386849] px-6 py-8 text-white shadow-card sm:px-10 sm:py-11 lg:grid-cols-[1.3fr_.7fr] lg:px-14">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-extrabold uppercase tracking-[.16em] text-farm-wheat">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V4m0 5C8 9 6 7 6 4c4 0 6 2 6 5Zm0 4c-4 0-6-2-6-5 4 0 6 2 6 5Zm0-9c0-3 2-5 6-5 0 3-2 5-6 5Zm0 9c0-3 2-5 6-5 0 3-2 5-6 5Z"></path></svg>
+            Harvest manager
+          </span>
+          <h1 class="mt-5 max-w-2xl text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-[3.4rem]">Track every yield.<br><span class="text-farm-wheat">Learn from each season.</span></h1>
+          <p class="mt-5 max-w-2xl text-base leading-7 text-green-50/85 sm:text-lg sm:leading-8">Record harvested crops, weights, quality grades, and field notes so you can compare seasons and plan with clarity.</p>
+        </div>
+        <div class="relative mx-auto flex h-48 w-48 items-center justify-center sm:h-56 sm:w-56" aria-hidden="true">
+          <div class="absolute inset-2 rounded-full border border-white/15"></div>
+          <div class="absolute inset-7 rounded-full border border-white/15"></div>
+          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-white/15 to-white/0"></div>
+          <svg viewBox="0 0 120 120" class="relative h-36 w-36 drop-shadow-2xl sm:h-40 sm:w-40" fill="none">
+            <path d="M26 56h68l-8 34a10 10 0 0 1-9.7 7.6H43.7A10 10 0 0 1 34 90l-8-34Z" fill="#E8C77A"/>
+            <path d="M20 56h80" stroke="#FBF7ED" stroke-width="5" stroke-linecap="round"/>
+            <path d="M44 56c0-14 7-24 16-24s16 10 16 24" stroke="#BDE8D2" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+          <span class="absolute right-0 top-7 rounded-full bg-farm-wheat px-3 py-1.5 text-xs font-black text-farm-deep shadow-lg">Yield logbook</span>
+        </div>
+      </section>
+
+      <div class="mt-8 grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,.8fr)]">
+        <section class="min-w-0 rounded-[1.75rem] border border-stone-200/80 bg-white p-5 shadow-card sm:p-8" aria-labelledby="harvest-form-heading">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-[.17em] text-farm-clay">New harvest entry</p>
+              <h2 id="harvest-form-heading" class="mt-2 text-2xl font-black tracking-tight text-farm-deep sm:text-3xl">Log a harvest</h2>
+              <p class="mt-2 max-w-xl text-sm leading-6 text-stone-600">Save crop yield, harvest date, quality, and quick field observations.</p>
+            </div>
+            <span class="inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-farm-leaf">
+              <span class="h-2 w-2 rounded-full bg-farm-leaf"></span> Synced log
+            </span>
+          </div>
+
+          <form id="harvest-form" class="mt-7" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <label class="block">
+                <span class="mb-2 block text-sm font-extrabold text-stone-700">Crop name</span>
+                <input name="cropName" type="text" required placeholder="e.g. Tomatoes" class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 text-base font-semibold text-stone-800 outline-none transition placeholder:font-normal placeholder:text-stone-400 hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+              </label>
+
+              <label class="block">
+                <span class="mb-2 block text-sm font-extrabold text-stone-700">Harvest date</span>
+                <input name="harvestDate" type="date" required class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 text-base font-semibold text-stone-800 outline-none transition hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+              </label>
+
+              <label class="block">
+                <span class="mb-2 block text-sm font-extrabold text-stone-700">Quantity</span>
+                <input name="quantity" type="number" min="0.01" step="0.01" required placeholder="e.g. 120" class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 text-base font-semibold text-stone-800 outline-none transition placeholder:font-normal placeholder:text-stone-400 hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+              </label>
+
+              <label class="block">
+                <span class="mb-2 block text-sm font-extrabold text-stone-700">Unit</span>
+                <select name="unit" class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 text-base font-semibold text-stone-800 outline-none transition hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+                  <option value="kg">kg</option>
+                  <option value="ton">ton</option>
+                  <option value="quintal">quintal</option>
+                  <option value="piece">piece</option>
+                  <option value="crate">crate</option>
+                  <option value="bag">bag</option>
+                </select>
+              </label>
+
+              <label class="block sm:col-span-2">
+                <span class="mb-2 block text-sm font-extrabold text-stone-700">Quality grade</span>
+                <select name="quality" class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 text-base font-semibold text-stone-800 outline-none transition hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+                  <option value="excellent">Excellent — top market quality</option>
+                  <option value="good" selected>Good — healthy standard yield</option>
+                  <option value="average">Average — mixed size or minor blemishes</option>
+                  <option value="poor">Poor — damaged or low yield</option>
+                </select>
+              </label>
+
+              <label class="block sm:col-span-2">
+                <span class="mb-2 block text-sm font-extrabold text-stone-700">Notes</span>
+                <textarea name="notes" rows="3" placeholder="Optional: field block, storage condition, or weather notes..." class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3 text-sm font-medium text-stone-800 outline-none transition placeholder:font-normal placeholder:text-stone-400 hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100"></textarea>
+              </label>
+            </div>
+
+            <div class="mt-7 flex flex-col gap-3 border-t border-stone-100 pt-6 sm:flex-row sm:items-center">
+              <button type="submit" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-farm-forest px-6 py-3.5 font-extrabold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-farm-deep hover:shadow-md focus:outline-none focus:ring-4 focus:ring-emerald-200">
+                Save harvest
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+              </button>
+              <p class="text-xs leading-5 text-stone-500">Saved to your Farmiq account when signed in, with offline browser backup.</p>
+            </div>
+          </form>
+        </section>
+
+        <aside class="min-w-0 space-y-5">
+          <section class="rounded-[1.75rem] border border-stone-200/80 bg-white p-6 shadow-soft sm:p-7" aria-labelledby="records-heading">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-[.16em] text-farm-clay">Your logbook</p>
+                <h2 id="records-heading" class="mt-1 text-2xl font-black text-farm-deep">Harvest records</h2>
+              </div>
+              <span id="harvest-count" class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-farm-forest">0 entries</span>
+            </div>
+            <div data-harvest-list class="mt-5 space-y-3"></div>
+          </section>
+
+          <section class="rounded-[1.75rem] border border-amber-200/80 bg-[#fffaf0] p-6 sm:p-7">
+            <h2 class="font-extrabold text-farm-deep">Connected tools</h2>
+            <p class="mt-2 text-sm leading-6 text-stone-600">Review your crop schedule or plan follow-up field tasks after harvest.</p>
+            <div class="mt-4 flex flex-col gap-2.5 text-sm font-bold text-farm-forest">
+              <a class="inline-flex items-center justify-between rounded-xl bg-white px-4 py-2.5 shadow-sm transition hover:bg-emerald-50" href="crop-planner.html"><span>Crop Planner</span><span aria-hidden="true">→</span></a>
+              <a class="inline-flex items-center justify-between rounded-xl bg-white px-4 py-2.5 shadow-sm transition hover:bg-emerald-50" href="farm-tasks.html"><span>Farm Tasks</span><span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
   </main>
-  <script src="js/script.js"></script><script src="js/harvest-manager.js"></script>
+
+  <script src="js/script.js"></script>
+  <script src="js/harvest-manager.js"></script>
 </body>
 </html>

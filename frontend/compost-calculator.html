@@ -1,49 +1,218 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173625">
+  <meta name="description" content="Estimate compost volume and weight for your growing area across acres, hectares, or ropani.">
   <title>Compost Calculator | Farmiq</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            farm: {
+              forest: "#244b35",
+              deep: "#173625",
+              leaf: "#47784f",
+              cream: "#fbf7ed",
+              wheat: "#e8c77a",
+              clay: "#a85f3b"
+            }
+          },
+          boxShadow: {
+            card: "0 22px 65px rgba(23, 54, 37, .09)",
+            soft: "0 12px 35px rgba(36, 75, 53, .07)"
+          }
+        }
+      }
+    };
+  </script>
   <link rel="stylesheet" href="css/dashboard.css">
 </head>
-<body class="min-h-screen bg-[#fbf7ed] text-stone-800">
+<body class="min-h-screen bg-[#f7f6ef] text-stone-800 antialiased">
+  <a class="dashboard-skip-link" href="#main-content">Skip to compost calculator</a>
+
   <header class="dashboard-header">
-  <div class="dashboard-header-inner">
-    <a class="dashboard-brand" href="dashboard.html" aria-label="Farmiq dashboard">
-      <span class="dashboard-brand-mark">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg>
-</span>
-      <span>
-        <span class="dashboard-brand-name">Farmiq<span>.</span></span>
-        <span class="dashboard-brand-caption">Rooted in nature</span>
-      </span>
-    </a>
-    <nav class="dashboard-nav" id="dashboard-navigation" data-nav-links aria-label="Main navigation">
-      <a href="dashboard.html">Overview</a>
-      <a href="crop-planner.html">Crop planner</a>
-      <a href="farm-tasks.html">Farm tasks</a>
-      <a href="plant-doctor.html">Plant doctor</a>
-    </nav>
-    <div class="dashboard-account">
-      <span class="dashboard-account-avatar" aria-hidden="true">F</span>
-      <button class="dashboard-signout" type="button" data-sign-out>Sign out</button>
+    <div class="dashboard-header-inner">
+      <a class="dashboard-brand" href="dashboard.html" aria-label="Farmiq dashboard">
+        <span class="dashboard-brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg>
+        </span>
+        <span>
+          <span class="dashboard-brand-name">Farmiq<span>.</span></span>
+          <span class="dashboard-brand-caption">Rooted in nature</span>
+        </span>
+      </a>
+      <nav class="dashboard-nav" id="dashboard-navigation" data-nav-links aria-label="Main navigation">
+        <a href="dashboard.html">Overview</a>
+        <a href="crop-planner.html">Crop planner</a>
+        <a href="farm-tasks.html">Farm tasks</a>
+        <a href="plant-doctor.html">Plant doctor</a>
+      </nav>
+      <div class="dashboard-account">
+        <span class="dashboard-account-avatar" aria-hidden="true">U</span>
+        <button class="dashboard-signout" type="button" data-sign-out>Sign out</button>
+      </div>
+      <button class="dashboard-menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="dashboard-navigation" aria-label="Toggle navigation">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
     </div>
-    <button class="dashboard-menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="dashboard-navigation" aria-label="Toggle navigation">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
-    </button>
-  </div>
-</header>
-  <main class="mx-auto max-w-4xl px-5 py-10">
-    <h1 class="text-4xl font-black text-[#173625]">Compost Calculator</h1>
-    <p class="mt-3 text-stone-600">Estimate compost volume for a growing area.</p>
-    <form class="mt-8 grid gap-5 rounded-2xl bg-white p-6 shadow">
-      <label class="font-bold">Area<input name="area" type="number" min="0" step="0.01" required placeholder="Area"></label>
-      <label class="font-bold">Area unit<select name="areaUnit"><option value="acre">Acre</option><option value="hectare">Hectare</option><option value="ropani">Ropani</option></select></label>
-      <label class="font-bold">Compost depth (cm)<input name="depthCm" type="number" min="1" max="100" value="10" required></label>
-      <button class="rounded-xl bg-[#244b35] px-5 py-3 font-bold text-white" type="submit">Calculate</button>
-    </form>
-    <div data-result class="result mt-5 hidden rounded-xl border bg-white p-5" aria-live="polite"></div>
+  </header>
+
+  <main id="main-content" class="relative isolate overflow-hidden">
+    <div class="pointer-events-none absolute -right-36 -top-32 -z-10 h-96 w-96 rounded-full bg-emerald-100/70 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-40 top-[28rem] -z-10 h-96 w-96 rounded-full bg-amber-100/60 blur-3xl" aria-hidden="true"></div>
+
+    <div class="mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
+      <section class="grid items-center gap-8 rounded-[2rem] bg-gradient-to-br from-farm-deep via-farm-forest to-[#386849] px-6 py-8 text-white shadow-card sm:px-10 sm:py-11 lg:grid-cols-[1.3fr_.7fr] lg:px-14">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-extrabold uppercase tracking-[.16em] text-farm-wheat">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M8 6h8v4H8zm0 8h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"></path></svg>
+            Compost calculator
+          </span>
+          <h1 class="mt-5 max-w-2xl text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-[3.4rem]">Feed the soil.<br><span class="text-farm-wheat">Estimate with ease.</span></h1>
+          <p class="mt-5 max-w-2xl text-base leading-7 text-green-50/85 sm:text-lg sm:leading-8">Calculate how much compost you need in cubic metres and tonnes based on your field size and target layer depth.</p>
+        </div>
+        <div class="relative mx-auto flex h-48 w-48 items-center justify-center sm:h-56 sm:w-56" aria-hidden="true">
+          <div class="absolute inset-2 rounded-full border border-white/15"></div>
+          <div class="absolute inset-7 rounded-full border border-white/15"></div>
+          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-white/15 to-white/0"></div>
+          <svg viewBox="0 0 120 120" class="relative h-36 w-36 drop-shadow-2xl sm:h-40 sm:w-40" fill="none">
+            <path d="M18 92c14-28 28-42 42-42s28 14 42 42H18Z" fill="#E8C77A" fill-opacity=".9"/>
+            <path d="M30 92c9-18 20-27 30-27s21 9 30 27H30Z" fill="#72513B"/>
+            <path d="M60 48V24m0 14c-8 0-14-4-14-12 8 0 14 4 14 12Zm0-4c0-8 5-12 14-12 0 8-5 12-14 12Z" stroke="#BDE8D2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="absolute right-0 top-7 rounded-full bg-farm-wheat px-3 py-1.5 text-xs font-black text-farm-deep shadow-lg">Build rich humus</span>
+        </div>
+      </section>
+
+      <div class="mt-8 grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,.65fr)]">
+        <section class="min-w-0 rounded-[1.75rem] border border-stone-200/80 bg-white p-5 shadow-card sm:p-8" aria-labelledby="compost-heading">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-[.17em] text-farm-clay">Field dimensions</p>
+              <h2 id="compost-heading" class="mt-2 text-2xl font-black tracking-tight text-farm-deep sm:text-3xl">Calculate compost volume</h2>
+              <p class="mt-2 max-w-xl text-sm leading-6 text-stone-600">Enter your growing area, unit, and desired compost layer thickness.</p>
+            </div>
+            <span class="inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-farm-leaf">
+              <span class="h-2 w-2 rounded-full bg-farm-leaf"></span> ~550 kg/m³ bulk density
+            </span>
+          </div>
+
+          <form id="compost-form" class="mt-7" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <label class="block">
+                <span class="mb-2 flex items-center gap-2 text-sm font-extrabold text-stone-700">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg>
+                  </span>
+                  Growing area
+                </span>
+                <input name="area" type="number" min="0.01" step="0.01" required placeholder="e.g. 1.5" class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 text-base font-semibold text-stone-800 outline-none transition placeholder:font-normal placeholder:text-stone-400 hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+                <span class="mt-1.5 block text-xs text-stone-500">Total area to be amended</span>
+              </label>
+
+              <label class="block">
+                <span class="mb-2 flex items-center gap-2 text-sm font-extrabold text-stone-700">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-farm-leaf">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20"></path></svg>
+                  </span>
+                  Area unit
+                </span>
+                <select name="areaUnit" class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 text-base font-semibold text-stone-800 outline-none transition hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+                  <option value="acre">Acre (4,046.86 m²)</option>
+                  <option value="hectare">Hectare (10,000 m²)</option>
+                  <option value="ropani">Ropani (508.72 m²)</option>
+                </select>
+                <span class="mt-1.5 block text-xs text-stone-500">Supports local and international land units</span>
+              </label>
+
+              <label class="block sm:col-span-2">
+                <span class="mb-2 flex items-center gap-2 text-sm font-extrabold text-stone-700">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-orange-800">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 15h14M7 10h10"></path></svg>
+                  </span>
+                  Compost layer depth
+                </span>
+                <span class="relative block min-w-0">
+                  <input name="depthCm" type="number" min="1" max="100" step="0.5" value="10" required class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 pr-14 text-base font-semibold text-stone-800 outline-none transition hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+                  <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-bold text-stone-400">cm</span>
+                </span>
+                <span class="mt-1.5 block text-xs text-stone-500">Typical top-dressing is 2–5 cm; new raised beds often use 10–15 cm</span>
+              </label>
+            </div>
+
+            <div class="mt-7 flex flex-col gap-3 border-t border-stone-100 pt-6 sm:flex-row sm:items-center">
+              <button type="submit" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-farm-forest px-6 py-3.5 font-extrabold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-farm-deep hover:shadow-md focus:outline-none focus:ring-4 focus:ring-emerald-200">
+                Calculate compost
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+              </button>
+              <p class="text-xs leading-5 text-stone-500">Adjust final quantities based on compost moisture and existing soil organic matter.</p>
+            </div>
+          </form>
+
+          <section id="compost-result" data-result class="mt-6 hidden overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white" aria-live="polite" aria-labelledby="compost-result-heading">
+            <div class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-[.16em] text-farm-leaf">Estimated compost needed</p>
+                <h2 id="compost-result-heading" class="mt-1 text-xl font-black text-farm-deep">Your compost requirement</h2>
+                <p id="compost-advice" class="mt-2 max-w-xl text-sm leading-6 text-stone-600"></p>
+              </div>
+              <div class="flex shrink-0 items-center gap-3 rounded-xl bg-white px-4 py-3 shadow-soft">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
+                  <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 12h14"></path></svg>
+                </span>
+                <div>
+                  <p class="text-xs font-bold text-stone-500">Estimated weight</p>
+                  <p class="text-2xl font-black text-farm-deep"><span id="compost-tonnes">—</span><span class="ml-1 text-sm font-bold text-stone-500">t</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="grid border-t border-emerald-100 bg-white/70 sm:grid-cols-2">
+              <div class="px-5 py-4 sm:px-6"><p class="text-xs font-bold uppercase tracking-wide text-stone-500">Total volume</p><p class="mt-1 text-lg font-extrabold text-farm-deep"><span id="compost-volume">—</span> m³</p></div>
+              <div class="border-t border-emerald-100 px-5 py-4 sm:border-l sm:border-t-0 sm:px-6"><p class="text-xs font-bold uppercase tracking-wide text-stone-500">Covered area</p><p class="mt-1 text-lg font-extrabold text-farm-deep"><span id="compost-area-sqm">—</span> m²</p></div>
+            </div>
+          </section>
+        </section>
+
+        <aside class="min-w-0 space-y-5">
+          <section class="rounded-[1.75rem] border border-stone-200/80 bg-white p-6 shadow-soft sm:p-7">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-800">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9m0 4c-4 0-6-2-6-6 4 0 6 2 6 6Z"></path></svg>
+            </span>
+            <h2 class="mt-4 text-xl font-black text-farm-deep">Compost application tips</h2>
+            <ul class="mt-5 space-y-4">
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-black text-farm-forest">1</span>
+                <p class="text-sm leading-6 text-stone-600"><strong class="text-stone-800">Use mature compost.</strong> Finished compost smells earthy and has a dark, crumbly texture.</p>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-black text-farm-forest">2</span>
+                <p class="text-sm leading-6 text-stone-600"><strong class="text-stone-800">Spread evenly.</strong> Incorporate lightly into the top soil or apply as a surface mulch around crops.</p>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-black text-farm-forest">3</span>
+                <p class="text-sm leading-6 text-stone-600"><strong class="text-stone-800">Pair with soil checks.</strong> Track organic matter changes before and after each season.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="rounded-[1.75rem] border border-amber-200/80 bg-[#fffaf0] p-6 sm:p-7">
+            <h2 class="font-extrabold text-farm-deep">Connected tools</h2>
+            <p class="mt-2 text-sm leading-6 text-stone-600">Measure your plot or assess soil organic matter alongside your compost plan.</p>
+            <div class="mt-4 flex flex-col gap-2.5 text-sm font-bold text-farm-forest">
+              <a class="inline-flex items-center justify-between rounded-xl bg-white px-4 py-2.5 shadow-sm transition hover:bg-emerald-50" href="farm-calculator.html"><span>Farm Area Calculator</span><span aria-hidden="true">→</span></a>
+              <a class="inline-flex items-center justify-between rounded-xl bg-white px-4 py-2.5 shadow-sm transition hover:bg-emerald-50" href="soil-health.html"><span>Soil Health Assessment</span><span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
   </main>
-  <script src="js/script.js"></script><script src="js/compost-calculator.js"></script>
+
+  <script src="js/script.js"></script>
+  <script src="js/compost-calculator.js"></script>
 </body>
 </html>

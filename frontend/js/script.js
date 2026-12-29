@@ -33,6 +33,24 @@
     element.textContent = new Date().getFullYear();
   });
 
+  try {
+    const rawUser = localStorage.getItem("farmiqUser") || sessionStorage.getItem("farmiqUser");
+    const user = rawUser ? JSON.parse(rawUser) : {};
+    const fullName = (
+      user.fullName ||
+      localStorage.getItem("firstName") ||
+      sessionStorage.getItem("firstName") ||
+      ""
+    ).trim();
+    const initial = fullName ? fullName.charAt(0).toUpperCase() : "U";
+    document.querySelectorAll(".dashboard-account-avatar").forEach((avatar) => {
+      avatar.textContent = initial;
+      if (fullName) {
+        avatar.setAttribute("title", fullName);
+      }
+    });
+  } catch (_) {}
+
   window.Farmiq = window.Farmiq || {};
 
   window.Farmiq.api = async function api(path, options = {}) {

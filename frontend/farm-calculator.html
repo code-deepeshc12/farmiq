@@ -1,38 +1,199 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Farm Calculator | Farmiq</title><script src="https://cdn.tailwindcss.com"></script>  <link rel="stylesheet" href="css/dashboard.css">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173625">
+  <meta name="description" content="Calculate farm plot area in square metres, square feet, ropani, and acres from field dimensions.">
+  <title>Farm Calculator | Farmiq</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            farm: {
+              forest: "#244b35",
+              deep: "#173625",
+              leaf: "#47784f",
+              cream: "#fbf7ed",
+              wheat: "#e8c77a",
+              clay: "#a85f3b"
+            }
+          },
+          boxShadow: {
+            card: "0 22px 65px rgba(23, 54, 37, .09)",
+            soft: "0 12px 35px rgba(36, 75, 53, .07)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/dashboard.css">
 </head>
-<body class="min-h-screen bg-[#fbf7ed] text-stone-800">
+<body class="min-h-screen bg-[#f7f6ef] text-stone-800 antialiased">
+  <a class="dashboard-skip-link" href="#main-content">Skip to farm calculator</a>
+
   <header class="dashboard-header">
-  <div class="dashboard-header-inner">
-    <a class="dashboard-brand" href="dashboard.html" aria-label="Farmiq dashboard">
-      <span class="dashboard-brand-mark">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg>
-</span>
-      <span>
-        <span class="dashboard-brand-name">Farmiq<span>.</span></span>
-        <span class="dashboard-brand-caption">Rooted in nature</span>
-      </span>
-    </a>
-    <nav class="dashboard-nav" id="dashboard-navigation" data-nav-links aria-label="Main navigation">
-      <a href="dashboard.html">Overview</a>
-      <a href="crop-planner.html">Crop planner</a>
-      <a href="farm-tasks.html">Farm tasks</a>
-      <a href="plant-doctor.html">Plant doctor</a>
-    </nav>
-    <div class="dashboard-account">
-      <span class="dashboard-account-avatar" aria-hidden="true">F</span>
-      <button class="dashboard-signout" type="button" data-sign-out>Sign out</button>
+    <div class="dashboard-header-inner">
+      <a class="dashboard-brand" href="dashboard.html" aria-label="Farmiq dashboard">
+        <span class="dashboard-brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg>
+        </span>
+        <span>
+          <span class="dashboard-brand-name">Farmiq<span>.</span></span>
+          <span class="dashboard-brand-caption">Rooted in nature</span>
+        </span>
+      </a>
+      <nav class="dashboard-nav" id="dashboard-navigation" data-nav-links aria-label="Main navigation">
+        <a href="dashboard.html">Overview</a>
+        <a href="crop-planner.html">Crop planner</a>
+        <a href="farm-tasks.html">Farm tasks</a>
+        <a href="plant-doctor.html">Plant doctor</a>
+      </nav>
+      <div class="dashboard-account">
+        <span class="dashboard-account-avatar" aria-hidden="true">U</span>
+        <button class="dashboard-signout" type="button" data-sign-out>Sign out</button>
+      </div>
+      <button class="dashboard-menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="dashboard-navigation" aria-label="Toggle navigation">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
     </div>
-    <button class="dashboard-menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="dashboard-navigation" aria-label="Toggle navigation">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
-    </button>
-  </div>
-</header>
-  <main class="mx-auto max-w-4xl px-5 py-10"><h1 class="text-4xl font-black text-[#173625]">Farm Area Calculator</h1>
-    <form class="mt-8 grid gap-5 rounded-2xl bg-white p-6 shadow"><label class="font-bold">Length (metres)<input name="length" type="number" min="0" step="0.01" required></label><label class="font-bold">Width (metres)<input name="width" type="number" min="0" step="0.01" required></label><button class="rounded-xl bg-[#244b35] px-5 py-3 font-bold text-white" type="submit">Calculate area</button></form>
-    <div data-result class="mt-5 hidden rounded-xl border bg-white p-5"></div>
+  </header>
+
+  <main id="main-content" class="relative isolate overflow-hidden">
+    <div class="pointer-events-none absolute -right-36 -top-32 -z-10 h-96 w-96 rounded-full bg-emerald-100/70 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-40 top-[28rem] -z-10 h-96 w-96 rounded-full bg-amber-100/60 blur-3xl" aria-hidden="true"></div>
+
+    <div class="mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
+      <section class="grid items-center gap-8 rounded-[2rem] bg-gradient-to-br from-farm-deep via-farm-forest to-[#386849] px-6 py-8 text-white shadow-card sm:px-10 sm:py-11 lg:grid-cols-[1.3fr_.7fr] lg:px-14">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-extrabold uppercase tracking-[.16em] text-farm-wheat">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M8 6h8v4H8zm0 8h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"></path></svg>
+            Farm area calculator
+          </span>
+          <h1 class="mt-5 max-w-2xl text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-[3.4rem]">Measure your plot.<br><span class="text-farm-wheat">Plan every metre.</span></h1>
+          <p class="mt-5 max-w-2xl text-base leading-7 text-green-50/85 sm:text-lg sm:leading-8">Convert field length and width into square metres, square feet, ropani, and acres in one step.</p>
+        </div>
+        <div class="relative mx-auto flex h-48 w-48 items-center justify-center sm:h-56 sm:w-56" aria-hidden="true">
+          <div class="absolute inset-2 rounded-full border border-white/15"></div>
+          <div class="absolute inset-7 rounded-full border border-white/15"></div>
+          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-white/15 to-white/0"></div>
+          <svg viewBox="0 0 120 120" class="relative h-36 w-36 drop-shadow-2xl sm:h-40 sm:w-40" fill="none">
+            <rect x="24" y="30" width="72" height="58" rx="8" fill="#BDE8D2" fill-opacity=".22" stroke="#E8C77A" stroke-width="4" stroke-dasharray="6 4"/>
+            <path d="M24 98h72M14 30v58" stroke="#BDE8D2" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="24" cy="98" r="4" fill="#E8C77A"/>
+            <circle cx="96" cy="98" r="4" fill="#E8C77A"/>
+          </svg>
+          <span class="absolute right-0 top-7 rounded-full bg-farm-wheat px-3 py-1.5 text-xs font-black text-farm-deep shadow-lg">m² · ft² · Ropani</span>
+        </div>
+      </section>
+
+      <div class="mt-8 grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,.65fr)]">
+        <section class="min-w-0 rounded-[1.75rem] border border-stone-200/80 bg-white p-5 shadow-card sm:p-8" aria-labelledby="calc-heading">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-[.17em] text-farm-clay">Plot dimensions</p>
+              <h2 id="calc-heading" class="mt-2 text-2xl font-black tracking-tight text-farm-deep sm:text-3xl">Calculate field area</h2>
+              <p class="mt-2 max-w-xl text-sm leading-6 text-stone-600">Enter the length and width of a rectangular bed or field in metres.</p>
+            </div>
+            <span class="inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-farm-leaf">
+              <span class="h-2 w-2 rounded-full bg-farm-leaf"></span> Instant conversion
+            </span>
+          </div>
+
+          <form id="area-form" class="mt-7" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <label class="block">
+                <span class="mb-2 flex items-center gap-2 text-sm font-extrabold text-stone-700">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-farm-leaf">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M3 8v8M21 8v8"></path></svg>
+                  </span>
+                  Length
+                </span>
+                <span class="relative block min-w-0">
+                  <input name="length" type="number" min="0.01" step="0.01" required placeholder="e.g. 50" class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 pr-12 text-base font-semibold text-stone-800 outline-none transition placeholder:font-normal placeholder:text-stone-400 hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+                  <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-bold text-stone-400">m</span>
+                </span>
+                <span class="mt-1.5 block text-xs text-stone-500">Longer side of the bed or plot</span>
+              </label>
+
+              <label class="block">
+                <span class="mb-2 flex items-center gap-2 text-sm font-extrabold text-stone-700">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 3h8M8 21h8"></path></svg>
+                  </span>
+                  Width
+                </span>
+                <span class="relative block min-w-0">
+                  <input name="width" type="number" min="0.01" step="0.01" required placeholder="e.g. 25" class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 pr-12 text-base font-semibold text-stone-800 outline-none transition placeholder:font-normal placeholder:text-stone-400 hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+                  <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-bold text-stone-400">m</span>
+                </span>
+                <span class="mt-1.5 block text-xs text-stone-500">Shorter side of the bed or plot</span>
+              </label>
+            </div>
+
+            <div class="mt-7 flex flex-col gap-3 border-t border-stone-100 pt-6 sm:flex-row sm:items-center">
+              <button type="submit" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-farm-forest px-6 py-3.5 font-extrabold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-farm-deep hover:shadow-md focus:outline-none focus:ring-4 focus:ring-emerald-200">
+                Calculate area
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+              </button>
+              <p class="text-xs leading-5 text-stone-500">Use 1 ropani = 508.72 m² and 1 acre = 4,046.86 m² for standard conversions.</p>
+            </div>
+          </form>
+
+          <section id="area-result" data-result class="mt-6 hidden overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white" aria-live="polite" aria-labelledby="area-result-heading">
+            <div class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-[.16em] text-farm-leaf">Calculated plot area</p>
+                <h2 id="area-result-heading" class="mt-1 text-xl font-black text-farm-deep">Area conversion summary</h2>
+                <p id="area-summary" class="mt-2 max-w-xl text-sm leading-6 text-stone-600"></p>
+              </div>
+              <div class="shrink-0 rounded-xl bg-white px-4 py-3 text-center shadow-soft">
+                <p class="text-xs font-bold text-stone-500">Square metres</p>
+                <p class="text-2xl font-black text-farm-deep"><span id="area-sqm">—</span><span class="ml-1 text-sm font-bold text-stone-500">m²</span></p>
+              </div>
+            </div>
+            <div class="grid border-t border-emerald-100 bg-white/75 sm:grid-cols-3">
+              <div class="px-5 py-4 sm:px-6"><p class="text-xs font-bold uppercase tracking-wide text-stone-500">Square feet</p><p class="mt-1 text-lg font-extrabold text-farm-deep"><span id="area-sqft">—</span> ft²</p></div>
+              <div class="border-t border-emerald-100 px-5 py-4 sm:border-l sm:border-t-0 sm:px-6"><p class="text-xs font-bold uppercase tracking-wide text-stone-500">Ropani</p><p class="mt-1 text-lg font-extrabold text-farm-deep"><span id="area-ropani">—</span></p></div>
+              <div class="border-t border-emerald-100 px-5 py-4 sm:border-l sm:border-t-0 sm:px-6"><p class="text-xs font-bold uppercase tracking-wide text-stone-500">Acres</p><p class="mt-1 text-lg font-extrabold text-farm-deep"><span id="area-acres">—</span></p></div>
+            </div>
+          </section>
+        </section>
+
+        <aside class="min-w-0 space-y-5">
+          <section class="rounded-[1.75rem] border border-stone-200/80 bg-white p-6 shadow-soft sm:p-7">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-800">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg>
+            </span>
+            <h2 class="mt-4 text-xl font-black text-farm-deep">Quick measurement tips</h2>
+            <ul class="mt-5 space-y-4">
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-black text-farm-forest">1</span>
+                <p class="text-sm leading-6 text-stone-600"><strong class="text-stone-800">Split irregular fields.</strong> Measure uneven plots as smaller rectangles and add them together.</p>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-black text-farm-forest">2</span>
+                <p class="text-sm leading-6 text-stone-600"><strong class="text-stone-800">Account for pathways.</strong> Subtract walkways when estimating seed or compost for raised beds.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="rounded-[1.75rem] border border-amber-200/80 bg-[#fffaf0] p-6 sm:p-7">
+            <h2 class="font-extrabold text-farm-deep">Connected tools</h2>
+            <p class="mt-2 text-sm leading-6 text-stone-600">Use your calculated area directly in compost and crop planning.</p>
+            <div class="mt-4 flex flex-col gap-2.5 text-sm font-bold text-farm-forest">
+              <a class="inline-flex items-center justify-between rounded-xl bg-white px-4 py-2.5 shadow-sm transition hover:bg-emerald-50" href="compost-calculator.html"><span>Compost Calculator</span><span aria-hidden="true">→</span></a>
+              <a class="inline-flex items-center justify-between rounded-xl bg-white px-4 py-2.5 shadow-sm transition hover:bg-emerald-50" href="crop-planner.html"><span>Crop Planner</span><span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
   </main>
-  <script src="js/script.js"></script><script src="js/farm-calculator.js"></script>
+
+  <script src="js/script.js"></script>
+  <script src="js/farm-calculator.js"></script>
 </body>
 </html>

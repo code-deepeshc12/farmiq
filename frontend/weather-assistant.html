@@ -1,38 +1,187 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weather Assistant | Farmiq</title><script src="https://cdn.tailwindcss.com"></script>  <link rel="stylesheet" href="css/dashboard.css">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173625">
+  <meta name="description" content="Check local weather conditions to plan spraying, irrigation, and outdoor farm work.">
+  <title>Weather Assistant | Farmiq</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            farm: {
+              forest: "#244b35",
+              deep: "#173625",
+              leaf: "#47784f",
+              cream: "#fbf7ed",
+              wheat: "#e8c77a",
+              clay: "#a85f3b"
+            }
+          },
+          boxShadow: {
+            card: "0 22px 65px rgba(23, 54, 37, .09)",
+            soft: "0 12px 35px rgba(36, 75, 53, .07)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/dashboard.css">
 </head>
-<body class="min-h-screen bg-[#fbf7ed] text-stone-800">
+<body class="min-h-screen bg-[#f7f6ef] text-stone-800 antialiased">
+  <a class="dashboard-skip-link" href="#main-content">Skip to weather assistant</a>
+
   <header class="dashboard-header">
-  <div class="dashboard-header-inner">
-    <a class="dashboard-brand" href="dashboard.html" aria-label="Farmiq dashboard">
-      <span class="dashboard-brand-mark">
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg>
-</span>
-      <span>
-        <span class="dashboard-brand-name">Farmiq<span>.</span></span>
-        <span class="dashboard-brand-caption">Rooted in nature</span>
-      </span>
-    </a>
-    <nav class="dashboard-nav" id="dashboard-navigation" data-nav-links aria-label="Main navigation">
-      <a href="dashboard.html">Overview</a>
-      <a href="crop-planner.html">Crop planner</a>
-      <a href="farm-tasks.html">Farm tasks</a>
-      <a href="plant-doctor.html">Plant doctor</a>
-    </nav>
-    <div class="dashboard-account">
-      <span class="dashboard-account-avatar" aria-hidden="true">F</span>
-      <button class="dashboard-signout" type="button" data-sign-out>Sign out</button>
+    <div class="dashboard-header-inner">
+      <a class="dashboard-brand" href="dashboard.html" aria-label="Farmiq dashboard">
+        <span class="dashboard-brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg>
+        </span>
+        <span>
+          <span class="dashboard-brand-name">Farmiq<span>.</span></span>
+          <span class="dashboard-brand-caption">Rooted in nature</span>
+        </span>
+      </a>
+      <nav class="dashboard-nav" id="dashboard-navigation" data-nav-links aria-label="Main navigation">
+        <a href="dashboard.html">Overview</a>
+        <a href="crop-planner.html">Crop planner</a>
+        <a href="farm-tasks.html">Farm tasks</a>
+        <a href="plant-doctor.html">Plant doctor</a>
+      </nav>
+      <div class="dashboard-account">
+        <span class="dashboard-account-avatar" aria-hidden="true">U</span>
+        <button class="dashboard-signout" type="button" data-sign-out>Sign out</button>
+      </div>
+      <button class="dashboard-menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="dashboard-navigation" aria-label="Toggle navigation">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
     </div>
-    <button class="dashboard-menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="dashboard-navigation" aria-label="Toggle navigation">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
-    </button>
-  </div>
-</header>
-  <main class="mx-auto max-w-4xl px-5 py-10"><h1 class="text-4xl font-black text-[#173625]">Weather Assistant</h1>
-    <form class="mt-8 grid gap-5 rounded-2xl bg-white p-6 shadow"><label class="font-bold">Location<input name="location" required placeholder="Kathmandu"></label><button class="rounded-xl bg-[#244b35] px-5 py-3 font-bold text-white" type="submit">Get weather</button></form>
-    <div data-result class="mt-5 hidden rounded-xl border bg-white p-5"></div>
+  </header>
+
+  <main id="main-content" class="relative isolate overflow-hidden">
+    <div class="pointer-events-none absolute -right-36 -top-32 -z-10 h-96 w-96 rounded-full bg-emerald-100/70 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-40 top-[28rem] -z-10 h-96 w-96 rounded-full bg-amber-100/60 blur-3xl" aria-hidden="true"></div>
+
+    <div class="mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
+      <section class="grid items-center gap-8 rounded-[2rem] bg-gradient-to-br from-farm-deep via-farm-forest to-[#386849] px-6 py-8 text-white shadow-card sm:px-10 sm:py-11 lg:grid-cols-[1.3fr_.7fr] lg:px-14">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-extrabold uppercase tracking-[.16em] text-farm-wheat">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7Z"></path></svg>
+            Weather assistant
+          </span>
+          <h1 class="mt-5 max-w-2xl text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-[3.4rem]">Read the sky.<br><span class="text-farm-wheat">Time every field job.</span></h1>
+          <p class="mt-5 max-w-2xl text-base leading-7 text-green-50/85 sm:text-lg sm:leading-8">Check current local conditions before watering, spraying, fertilizing, or harvesting so outdoor farm work goes smoothly.</p>
+        </div>
+        <div class="relative mx-auto flex h-48 w-48 items-center justify-center sm:h-56 sm:w-56" aria-hidden="true">
+          <div class="absolute inset-2 rounded-full border border-white/15"></div>
+          <div class="absolute inset-7 rounded-full border border-white/15"></div>
+          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-white/15 to-white/0"></div>
+          <svg viewBox="0 0 120 120" class="relative h-36 w-36 drop-shadow-2xl sm:h-40 sm:w-40" fill="none">
+            <circle cx="72" cy="42" r="18" fill="#E8C77A"/>
+            <path d="M28 84h54a16 16 0 0 0 2-31.8A24 24 0 0 0 38 56a14 14 0 0 0-10 28Z" fill="#BDE8D2"/>
+          </svg>
+          <span class="absolute right-0 top-7 rounded-full bg-farm-wheat px-3 py-1.5 text-xs font-black text-farm-deep shadow-lg">Local conditions</span>
+        </div>
+      </section>
+
+      <div class="mt-8 grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,.65fr)]">
+        <section class="min-w-0 rounded-[1.75rem] border border-stone-200/80 bg-white p-5 shadow-card sm:p-8" aria-labelledby="weather-heading">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-[.17em] text-farm-clay">Check local forecast</p>
+              <h2 id="weather-heading" class="mt-2 text-2xl font-black tracking-tight text-farm-deep sm:text-3xl">Current weather lookup</h2>
+              <p class="mt-2 max-w-xl text-sm leading-6 text-stone-600">Enter your city, town, or district name to fetch current conditions.</p>
+            </div>
+            <span class="inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-farm-leaf">
+              <span class="h-2 w-2 rounded-full bg-farm-leaf"></span> Metric units (°C)
+            </span>
+          </div>
+
+          <form id="weather-form" class="mt-7" novalidate>
+            <label class="block">
+              <span class="mb-2 flex items-center gap-2 text-sm font-extrabold text-stone-700">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 text-sky-700">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"></path><circle cx="12" cy="11" r="2.5"></circle></svg>
+                </span>
+                Location
+              </span>
+              <input name="location" type="text" required placeholder="e.g. Kathmandu, Pokhara, Chitwan" class="min-w-0 w-full rounded-xl border border-stone-200 bg-stone-50/70 px-4 py-3.5 text-base font-semibold text-stone-800 outline-none transition placeholder:font-normal placeholder:text-stone-400 hover:border-stone-300 focus:border-farm-leaf focus:bg-white focus:ring-4 focus:ring-emerald-100">
+              <span class="mt-1.5 block text-xs text-stone-500">City or town name used for live weather lookup</span>
+            </label>
+
+            <div class="mt-7 flex flex-col gap-3 border-t border-stone-100 pt-6 sm:flex-row sm:items-center">
+              <button type="submit" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-farm-forest px-6 py-3.5 font-extrabold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-farm-deep hover:shadow-md focus:outline-none focus:ring-4 focus:ring-emerald-200">
+                Get weather
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+              </button>
+              <p class="text-xs leading-5 text-stone-500">Requires live weather service configuration (<code class="rounded bg-stone-100 px-1.5 py-0.5">WEATHER_API_KEY</code>).</p>
+            </div>
+          </form>
+
+          <section id="weather-result" data-result class="mt-6 hidden overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white" aria-live="polite" aria-labelledby="weather-result-heading">
+            <div class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div>
+                <p id="weather-status-label" class="text-xs font-extrabold uppercase tracking-[.16em] text-farm-leaf">Current conditions</p>
+                <h2 id="weather-result-heading" class="mt-1 text-xl font-black text-farm-deep">—</h2>
+                <p id="weather-advice" class="mt-2 max-w-xl text-sm leading-6 text-stone-600"></p>
+              </div>
+              <div id="weather-temp-box" class="flex shrink-0 items-center gap-3 rounded-xl bg-white px-4 py-3 shadow-soft">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
+                  <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7Z"></path></svg>
+                </span>
+                <div>
+                  <p class="text-xs font-bold text-stone-500">Temperature</p>
+                  <p class="text-2xl font-black text-farm-deep"><span id="weather-temp">—</span><span class="ml-0.5 text-sm font-bold text-stone-500">°C</span></p>
+                </div>
+              </div>
+            </div>
+            <div id="weather-metrics" class="grid border-t border-emerald-100 bg-white/75 sm:grid-cols-3">
+              <div class="px-5 py-4 sm:px-6"><p class="text-xs font-bold uppercase tracking-wide text-stone-500">Condition</p><p id="weather-desc" class="mt-1 text-base font-extrabold capitalize text-farm-deep">—</p></div>
+              <div class="border-t border-emerald-100 px-5 py-4 sm:border-l sm:border-t-0 sm:px-6"><p class="text-xs font-bold uppercase tracking-wide text-stone-500">Humidity</p><p id="weather-humidity" class="mt-1 text-base font-extrabold text-farm-deep">—</p></div>
+              <div class="border-t border-emerald-100 px-5 py-4 sm:border-l sm:border-t-0 sm:px-6"><p class="text-xs font-bold uppercase tracking-wide text-stone-500">Wind</p><p id="weather-wind" class="mt-1 text-base font-extrabold text-farm-deep">—</p></div>
+            </div>
+          </section>
+        </section>
+
+        <aside class="min-w-0 space-y-5">
+          <section class="rounded-[1.75rem] border border-stone-200/80 bg-white p-6 shadow-soft sm:p-7">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7Z"></path></svg>
+            </span>
+            <h2 class="mt-4 text-xl font-black text-farm-deep">Weather-smart farming</h2>
+            <ul class="mt-5 space-y-4">
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-black text-farm-forest">1</span>
+                <p class="text-sm leading-6 text-stone-600"><strong class="text-stone-800">Avoid windy spraying.</strong> High wind drifts organic sprays off target leaves.</p>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-black text-farm-forest">2</span>
+                <p class="text-sm leading-6 text-stone-600"><strong class="text-stone-800">Watch humidity.</strong> Warm, humid spells raise fungal risk—prioritize airflow.</p>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-black text-farm-forest">3</span>
+                <p class="text-sm leading-6 text-stone-600"><strong class="text-stone-800">Adjust irrigation.</strong> Skip or reduce watering when rain is on the way.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="rounded-[1.75rem] border border-amber-200/80 bg-[#fffaf0] p-6 sm:p-7">
+            <h2 class="font-extrabold text-farm-deep">Connected tools</h2>
+            <p class="mt-2 text-sm leading-6 text-stone-600">Use today’s weather to guide watering and daily task scheduling.</p>
+            <div class="mt-4 flex flex-col gap-2.5 text-sm font-bold text-farm-forest">
+              <a class="inline-flex items-center justify-between rounded-xl bg-white px-4 py-2.5 shadow-sm transition hover:bg-emerald-50" href="watering-assistant.html"><span>Watering Assistant</span><span aria-hidden="true">→</span></a>
+              <a class="inline-flex items-center justify-between rounded-xl bg-white px-4 py-2.5 shadow-sm transition hover:bg-emerald-50" href="farm-tasks.html"><span>Farm Tasks</span><span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
   </main>
-  <script src="js/script.js"></script><script src="js/weather-assistant.js"></script>
+
+  <script src="js/script.js"></script>
+  <script src="js/weather-assistant.js"></script>
 </body>
 </html>
